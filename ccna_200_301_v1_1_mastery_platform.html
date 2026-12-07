@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCNA 200-301 v1.1 Mastery Platform</title>
+  <style>
+    :root {
+      --bg-950: #060b14;
+      --bg-900: #0b1220;
+      --bg-850: #111b2e;
+      --bg-800: #17243d;
+      --border: #233352;
+      --text-100: #f1f5f9;
+      --text-300: #cbd5e1;
+      --text-400: #94a3b8;
+      --cisco: #38bdf8;
+      --cisco-dark: #0284c7;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --purple: #c084fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-950);
+      color: var(--text-100);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    code, pre, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 18, 32, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cisco), var(--emerald));
+      color: var(--bg-950);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .brand h1 { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand h1 span { color: var(--cisco); }
+    .brand p { font-size: 0.75rem; color: var(--text-400); }
+
+    .cutoff-pill {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--amber);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    nav.main-nav {
+      max-width: 1240px;
+      margin: 0.75rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-btn {
+      background: var(--bg-850);
+      color: var(--text-300);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover { background: var(--bg-800); color: #fff; }
+    .nav-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cisco);
+      color: var(--cisco);
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Layout Grids */
+    .card {
+      background: var(--bg-900);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .kpi-box {
+      background: var(--bg-850);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-400);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin: 0.25rem 0;
+      color: #fff;
+    }
+
+    .kpi-sub { font-size: 0.78rem; color: var(--text-400); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--cisco); color: var(--bg-950); }
+    .btn-primary:hover:not(:disabled) { background: #7dd3fc; }
+    .btn-emerald { background: var(--emerald); color: var(--bg-950); }
+    .btn-emerald:hover:not(:disabled) { background: #6ee7b7; }
+    .btn-amber { background: var(--amber); color: var(--bg-950); }
+    .btn-secondary { background: var(--bg-800); color: var(--text-100); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--cisco); }
+    .btn-danger { background: rgba(251, 113, 133, 0.15); color: var(--rose); border-color: rgba(251, 113, 133, 0.4); }
+    .btn-danger:hover { background: var(--rose); color: var(--bg-950); }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-950);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.4rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--cisco);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* CLI & Code Blocks */
+    pre.cli-block {
+      background: #050912;
+      border: 1px solid #1e2d4a;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+      white-space: pre-wrap;
+    }
+
+    /* Quiz Options */
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-850);
+      border: 1px solid var(--border);
+      color: var(--text-100);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 0.6rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) { border-color: var(--cisco); background: var(--bg-800); }
+    .option-btn.selected { border-color: var(--cisco); background: rgba(56, 189, 248, 0.16); }
+    .option-btn.correct { border-color: var(--emerald); background: rgba(52, 211, 153, 0.16); }
+    .option-btn.wrong { border-color: var(--rose); background: rgba(251, 113, 133, 0.16); }
+
+    .opt-tag {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--bg-900);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cisco);
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      background: var(--bg-850);
+    }
+
+    .feedback-box.ok { border-color: var(--emerald); background: rgba(52, 211, 153, 0.1); }
+    .feedback-box.bad { border-color: var(--rose); background: rgba(251, 113, 133, 0.1); }
+
+    /* Inputs */
+    input[type="text"], select {
+      background: var(--bg-950);
+      border: 1px solid var(--border);
+      color: var(--text-100);
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus { border-color: var(--cisco); }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-cisco { background: rgba(56, 189, 248, 0.15); color: var(--cisco); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-emerald { background: rgba(52, 211, 153, 0.15); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .badge-rose { background: rgba(251, 113, 133, 0.15); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.35); }
+    .badge-amber { background: rgba(251, 191, 36, 0.15); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+
+    /* Packet Tracer Terminal */
+    .terminal-window {
+      background: #040811;
+      border: 1px solid #263859;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .terminal-header {
+      background: var(--bg-850);
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .terminal-screen {
+      padding: 1rem;
+      height: 330px;
+      overflow-y: auto;
+      font-size: 0.83rem;
+      color: #6ee7b7;
+      white-space: pre-wrap;
+    }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #080f1e;
+      border-top: 1px solid var(--border);
+    }
+
+    .terminal-input-row input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      padding: 0.25rem;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-850);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 1.5rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-800);
+      border: 1px solid var(--cisco);
+      color: #fff;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .toast.show { display: block; }
+
+    .hidden { display: none !important; }
+    .flex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .justify-between { justify-content: space-between; }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .text-sm { font-size: 0.86rem; }
+    .text-xs { font-size: 0.76rem; }
+    .text-muted { color: var(--text-400); }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Reset Progress Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="color: var(--rose); margin-bottom: 0.5rem;">Reset All Study Progress?</h3>
+      <p class="text-sm text-muted" style="margin-bottom: 1.25rem;">
+        This clears your Readiness Radar scores, completed NetAcad modules, ExSim history, and Graded Packet Tracer progress.
+      </p>
+      <div class="flex-row" style="justify-content: flex-end;">
+        <button id="btn-cancel-reset" class="btn btn-secondary">Cancel</button>
+        <button id="btn-confirm-reset" class="btn btn-danger">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">CC</div>
+        <div>
+          <h1>CCNA 200-301 <span>v1.1</span> Mastery Platform</h1>
+          <p>Zero-Dependency Diagnostic, NetAcad Course, ExSim &amp; Graded IOS CLI Labs</p>
+        </div>
+      </div>
+      <div id="cutoff-countdown" class="cutoff-pill mono">Feb 2, 2027 Exam Cutoff</div>
+    </div>
+
+    <!-- 5 Navigation Tabs -->
+    <nav class="main-nav" aria-label="Primary Tabs">
+      <button class="nav-btn active" data-tab="radar">1. Readiness Radar</button>
+      <button class="nav-btn" data-tab="quiz">2. Quiz &amp; Infinite Subnetting</button>
+      <button class="nav-btn" data-tab="course">3. NetAcad Modular Course</button>
+      <button class="nav-btn" data-tab="exsim">4. ExSim Practice Exams</button>
+      <button class="nav-btn" data-tab="pt">5. Graded Packet Tracer CLI</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================== -->
+    <!-- TAB 1: READINESS RADAR                                      -->
+    <!-- =========================================================== -->
+    <section id="panel-radar" class="tab-panel active">
+      <div class="card">
+        <div class="flex-row justify-between mb-2">
+          <div>
+            <span class="badge badge-cisco">Blueprint 200-301 v1.1</span>
+            <h2 style="font-size: 1.35rem; margin-top: 0.3rem;">Weighted Exam Readiness Radar</h2>
+            <p class="text-sm text-muted">Weighted across all 6 official Cisco exam domains. Target ≥ 82% across all domains before sitting for the exam.</p>
+          </div>
+          <div class="flex-row">
+            <button id="btn-quick-diag" class="btn btn-primary">Start 18-Q Diagnostic →</button>
+            <button id="btn-quick-weak" class="btn btn-secondary">Drill Weak Areas</button>
+            <button id="btn-open-reset" class="btn btn-danger">Reset Progress</button>
+          </div>
+        </div>
+
+        <div class="grid-4 mt-2">
+          <div class="kpi-box">
+            <div class="kpi-label">Weighted Readiness</div>
+            <div id="kpi-readiness" class="kpi-val" style="color: var(--cisco);">0%</div>
+            <div id="kpi-readiness-note" class="kpi-sub">Take diagnostic to calibrate</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Questions Answered</div>
+            <div id="kpi-answered" class="kpi-val">0</div>
+            <div id="kpi-accuracy" class="kpi-sub">0% Raw Accuracy</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Mastered Domains (≥80%)</div>
+            <div id="kpi-mastered" class="kpi-val" style="color: var(--emerald);">0 / 6</div>
+            <div class="kpi-sub">Official 6-domain target</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">NetAcad &amp; CLI Labs</div>
+            <div id="kpi-course-labs" class="kpi-val" style="color: var(--amber);">0 / 10</div>
+            <div class="kpi-sub">6 Modules + 4 IOS Labs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Domain Mastery Bars -->
+        <div class="card">
+          <h3 style="margin-bottom: 0.25rem;">Domain Mastery Breakdown</h3>
+          <p class="text-xs text-muted mb-2">Live accuracy weighted by official Cisco blueprint percentages</p>
+          <div id="domain-bars-list"></div>
+        </div>
+
+        <!-- Weak-Domain Alerts & Action Queue -->
+        <div class="card">
+          <h3 style="margin-bottom: 0.25rem;">Weak-Domain Focus Queue</h3>
+          <p class="text-xs text-muted mb-2">Domains below 80% accuracy or untested high-weight domains</p>
+          <div id="weak-alerts-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- TAB 2: QUIZ & INFINITE SUBNETTING                           -->
+    <!-- =========================================================== -->
+    <section id="panel-quiz" class="tab-panel">
+      <div class="card">
+        <div class="flex-row justify-between">
+          <div class="flex-row">
+            <button id="btn-mode-diag" class="btn btn-primary">Mode A: Weighted Diagnostic (18 Qs)</button>
+            <button id="btn-mode-weak" class="btn btn-secondary">Mode B: Weak-Area Drill</button>
+            <button id="btn-mode-sub" class="btn btn-secondary">Mode C: Infinite Subnetting &amp; Wildcard Lab</button>
+          </div>
+          <div class="flex-row">
+            <label for="quiz-domain-filter" class="text-xs text-muted">Filter Domain:</label>
+            <select id="quiz-domain-filter">
+              <option value="all">All Domains</option>
+              <option value="1">1.0 Network Fundamentals (20%)</option>
+              <option value="2">2.0 Network Access (20%)</option>
+              <option value="3">3.0 IP Connectivity (25%)</option>
+              <option value="4">4.0 IP Services (10%)</option>
+              <option value="5">5.0 Security Fundamentals (15%)</option>
+              <option value="6">6.0 Automation &amp; Programmability (10%)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multiple-Choice Quiz Arena (Mode A & Mode B) -->
+      <div id="mc-quiz-box" class="card">
+        <div class="flex-row justify-between mb-2" style="border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+          <div class="flex-row">
+            <span id="quiz-mode-pill" class="badge badge-cisco">Mode A: Weighted Diagnostic</span>
+            <span id="quiz-domain-pill" class="badge badge-amber">3.0 IP Connectivity</span>
+          </div>
+          <div class="mono text-xs">
+            Question <strong id="quiz-q-counter">1 / 18</strong> &nbsp;|&nbsp; Score: <strong id="quiz-score-counter" style="color: var(--emerald);">0/0</strong>
+          </div>
+        </div>
+
+        <h3 id="quiz-question-stem" style="font-size: 1.05rem; margin-bottom: 0.75rem;"></h3>
+        <pre id="quiz-cli-output" class="cli-block hidden"></pre>
+        <div id="quiz-options-list"></div>
+        <div id="quiz-feedback" class="feedback-box hidden"></div>
+
+        <div class="flex-row justify-between mt-2" style="border-top: 1px solid var(--border); padding-top: 0.85rem;">
+          <span id="quiz-complete-banner" class="text-sm" style="color: var(--emerald); font-weight: 700;"></span>
+          <button id="btn-quiz-next" class="btn btn-primary" disabled>Next Question →</button>
+        </div>
+      </div>
+
+      <!-- Mode C: Infinite IPv4 Subnetting & ACL Wildcard Generator -->
+      <div id="subnet-lab-box" class="card hidden">
+        <div class="flex-row justify-between mb-2" style="border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+          <div>
+            <span class="badge badge-emerald">Mode C: Infinite Procedural Generator</span>
+            <h3 style="margin-top: 0.35rem;">IPv4 CIDR Subnetting &amp; ACL Wildcard Mask Drill</h3>
+          </div>
+          <div class="mono text-xs">
+            Streak: <strong id="sub-streak" style="color: var(--emerald);">0</strong> &nbsp;|&nbsp; Solved: <strong id="sub-solved">0</strong>
+          </div>
+        </div>
+
+        <p id="sub-prompt" style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem;"></p>
+        <pre id="sub-givens" class="cli-block"></pre>
+
+        <div class="flex-row mt-1">
+          <input type="text" id="sub-user-input" class="mono" placeholder="Enter dotted-decimal IP or mask (e.g., 192.168.10.64)" style="min-width: 290px;" />
+          <button id="btn-sub-check" class="btn btn-emerald">Check Answer</button>
+          <button id="btn-sub-new" class="btn btn-secondary">New Problem ↻</button>
+        </div>
+
+        <div id="sub-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- TAB 3: NETACAD MODULAR COURSE                               -->
+    <!-- =========================================================== -->
+    <section id="panel-course" class="tab-panel">
+      <div class="card">
+        <div class="flex-row justify-between">
+          <div>
+            <span class="badge badge-cisco">6 Structured Modules</span>
+            <h2 style="font-size: 1.3rem; margin-top: 0.25rem;">NetAcad-Style CCNA 200-301 v1.1 Course</h2>
+            <p class="text-sm text-muted">Study high-yield architectural rules, IOS CLI syntax, mark modules complete, and pass the 3-question checkpoint per module.</p>
+          </div>
+          <div style="min-width: 220px;">
+            <div class="flex-row justify-between text-xs mono">
+              <span>Course Progress</span>
+              <strong id="course-pct-label" style="color: var(--emerald);">0% (0/6)</strong>
+            </div>
+            <div class="progress-track">
+              <div id="course-progress-fill" class="progress-fill" style="width: 0%; background: var(--emerald);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module Selector Buttons -->
+        <div id="course-module-tabs" class="flex-row mt-2" style="border-top: 1px solid var(--border); padding-top: 1rem;"></div>
+      </div>
+
+      <!-- Active Module Lesson & Checkpoint -->
+      <div class="card">
+        <div class="flex-row justify-between mb-2" style="border-bottom: 1px solid var(--border); padding-bottom: 0.85rem;">
+          <div>
+            <span id="mod-domain-tag" class="badge badge-amber">Domain 1.0 (20%)</span>
+            <h3 id="mod-heading" style="font-size: 1.25rem; margin-top: 0.3rem;"></h3>
+          </div>
+          <button id="btn-toggle-mod-complete" class="btn btn-secondary">○ Mark Module Complete</button>
+        </div>
+
+        <div id="mod-lesson-content" class="text-sm" style="color: var(--text-300);"></div>
+
+        <h4 style="margin-top: 1.25rem; color: var(--cisco); font-size: 0.85rem; text-transform: uppercase;">Essential Cisco IOS CLI Commands</h4>
+        <pre id="mod-cli-examples" class="cli-block"></pre>
+
+        <div style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.25rem;">
+          <div class="flex-row justify-between mb-2">
+            <h4>Module Checkpoint Quiz (3 Questions)</h4>
+            <span id="mod-cp-status" class="mono text-xs text-muted">Answer all 3 questions below</span>
+          </div>
+          <div id="mod-checkpoint-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- TAB 4: EXSIM PRACTICE EXAMS                                 -->
+    <!-- =========================================================== -->
+    <section id="panel-exsim" class="tab-panel">
+      <!-- Launcher Screen -->
+      <div id="exsim-launcher">
+        <div class="card">
+          <div class="flex-row justify-between">
+            <div>
+              <span class="badge badge-amber">1000-Point Scaled Scoring • Pass: 825</span>
+              <h2 style="font-size: 1.3rem; margin-top: 0.25rem;">ExSim-Style CCNA Practice Exam Simulator</h2>
+              <p class="text-sm text-muted">Includes multi-select ("Choose two") questions and Cisco <code class="mono">show</code> output troubleshooting.</p>
+            </div>
+            <div class="flex-row">
+              <button id="btn-exsim-mode-sim" class="btn btn-danger">Simulation Mode (Timed • No Back)</button>
+              <button id="btn-exsim-mode-study" class="btn btn-secondary">Study Mode (Instant Explanation)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-cisco">Practice Exam A • 15 Questions • 30 Mins</span>
+            <h3 style="margin: 0.5rem 0;">Exam A: Enterprise Routing, OSPF &amp; Switching Core</h3>
+            <p class="text-sm text-muted mb-2">Tests Longest Prefix Match, OSPFv2 adjacencies &amp; DR/BDR, Rapid PVST+, LACP EtherChannel, and IPv6 EUI-64.</p>
+            <div id="exam-a-best" class="mono text-xs text-muted mb-2">Best Scaled Score: Not attempted</div>
+            <button id="btn-start-exam-a" class="btn btn-primary">Launch Exam A →</button>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-cisco">Practice Exam B • 15 Questions • 30 Mins</span>
+            <h3 style="margin: 0.5rem 0;">Exam B: Security, IP Services &amp; v1.1 Automation</h3>
+            <p class="text-sm text-muted mb-2">Tests PAT overload, DHCP Relay, Extended ACLs, DHCP Snooping/DAI, Port Security, REST API auth, and AI in NetOps.</p>
+            <div id="exam-b-best" class="mono text-xs text-muted mb-2">Best Scaled Score: Not attempted</div>
+            <button id="btn-start-exam-b" class="btn btn-primary">Launch Exam B →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Exam Console -->
+      <div id="exsim-console" class="card hidden">
+        <div class="flex-row justify-between mb-2" style="border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
+          <div class="flex-row">
+            <strong id="exsim-console-title">Exam A</strong>
+            <span id="exsim-console-mode-tag" class="badge badge-rose">Simulation Mode</span>
+          </div>
+          <div class="flex-row mono text-xs">
+            <span>Item <strong id="exsim-counter">1 / 15</strong></span>
+            <span class="badge badge-amber" id="exsim-timer">30:00</span>
+            <button id="btn-exsim-end-early" class="btn btn-secondary" style="padding: 0.3rem 0.65rem; font-size: 0.75rem;">Finish Now</button>
+          </div>
+        </div>
+
+        <div class="mb-1">
+          <span id="exsim-q-domain-tag" class="badge badge-cisco">Domain 3.0</span>
+          <span id="exsim-q-multi-tag" class="badge badge-amber">Single Choice</span>
+        </div>
+        <h3 id="exsim-q-stem" style="font-size: 1.05rem; margin: 0.6rem 0;"></h3>
+        <pre id="exsim-q-cli" class="cli-block hidden"></pre>
+        <div id="exsim-options"></div>
+        <div id="exsim-study-exp" class="feedback-box hidden"></div>
+
+        <div class="flex-row justify-between mt-2" style="border-top: 1px solid var(--border); padding-top: 0.85rem;">
+          <div>
+            <button id="btn-exsim-reveal" class="btn btn-amber hidden">Check Answer &amp; Explanation</button>
+            <span id="exsim-noback-msg" class="text-xs mono" style="color: var(--rose);">Pearson VUE Rule: Back navigation disabled in Simulation Mode.</span>
+          </div>
+          <button id="btn-exsim-next" class="btn btn-primary">Next Item →</button>
+        </div>
+      </div>
+
+      <!-- Score Report Screen -->
+      <div id="exsim-report" class="card hidden">
+        <div class="flex-row justify-between mb-2" style="border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+          <div>
+            <span id="exsim-pass-badge" class="badge badge-emerald">PASS</span>
+            <h3 id="exsim-report-heading" style="font-size: 1.3rem; margin-top: 0.3rem;">ExSim Score Report</h3>
+            <p class="text-xs text-muted">Passing Score: 825 / 1000 • Domain metrics synced to Readiness Radar</p>
+          </div>
+          <div class="flex-row">
+            <div class="kpi-box" style="text-align: center;">
+              <div class="kpi-label">Scaled Score</div>
+              <div id="exsim-scaled-val" class="kpi-val" style="color: var(--cisco);">850</div>
+            </div>
+            <div class="kpi-box" style="text-align: center;">
+              <div class="kpi-label">Raw Score</div>
+              <div id="exsim-raw-val" class="kpi-val">80%</div>
+            </div>
+          </div>
+        </div>
+
+        <h4 class="mb-1">Item-by-Item Review</h4>
+        <div id="exsim-review-list"></div>
+
+        <div class="mt-2">
+          <button id="btn-exsim-back-menu" class="btn btn-primary">← Return to ExSim Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- TAB 5: GRADED PACKET TRACER CLI                             -->
+    <!-- =========================================================== -->
+    <section id="panel-pt" class="tab-panel">
+      <div class="card">
+        <div class="flex-row justify-between mb-2">
+          <div>
+            <span class="badge badge-emerald">Real-Time IOS Configuration Grading</span>
+            <h2 style="font-size: 1.3rem; margin-top: 0.25rem;">Graded Packet Tracer CLI Simulator</h2>
+          </div>
+          <div class="flex-row">
+            <button id="btn-pt-hint" class="btn btn-amber">Show Hint / Solution</button>
+            <button id="btn-pt-reset" class="btn btn-danger">Reset Lab</button>
+          </div>
+        </div>
+
+        <!-- 4 Lab Selector Tabs -->
+        <div id="pt-lab-tabs" class="flex-row mb-2"></div>
+
+        <!-- Live 0% - 100% Completion Bar -->
+        <div class="kpi-box">
+          <div class="flex-row justify-between mono text-xs">
+            <strong id="pt-lab-title">Lab 1: VLANs &amp; 802.1Q Trunks</strong>
+            <strong id="pt-pct-text" style="color: var(--emerald);">Completion: 0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="pt-pct-bar" class="progress-fill" style="width: 0%; background: var(--emerald);"></div>
+          </div>
+        </div>
+
+        <!-- Collapsible Hint / Solution Box -->
+        <div id="pt-hint-box" class="hidden mt-2">
+          <div class="text-xs mono" style="color: var(--amber); font-weight: 700;">Verified Cisco IOS Solution:</div>
+          <pre id="pt-hint-pre" class="cli-block"></pre>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Topology & Real-Time Graded Objectives -->
+        <div class="card">
+          <h3 style="margin-bottom: 0.5rem;">Topology &amp; Clickable Devices</h3>
+          <pre id="pt-topology-ascii" class="cli-block" style="color: #cbd5e1;"></pre>
+          <div id="pt-device-buttons" class="flex-row mb-2"></div>
+
+          <h4 style="margin-bottom: 0.5rem; color: var(--emerald);">Graded Objectives Checklist</h4>
+          <div id="pt-objectives-box"></div>
+        </div>
+
+        <!-- Right: Live Cisco IOS CLI Terminal -->
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <span id="pt-term-title" class="mono text-xs" style="color: var(--cisco); font-weight: 700;">Console: SW1</span>
+            <span class="mono text-xs text-muted">Supports: en, conf t, int, vlan, sw, ch, ip, router ospf, do sh run, ping</span>
+          </div>
+          <div id="pt-term-screen" class="terminal-screen mono"></div>
+          <div class="terminal-input-row">
+            <span id="pt-prompt" class="mono" style="color: var(--cisco); font-weight: 700;">SW1&gt;</span>
+            <input type="text" id="pt-cli-input" placeholder="Type Cisco IOS command and press Enter..." autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // 1. SAFE STORAGE & GLOBAL STATE (WORKS IN SANDBOXED IFRAMES)
+      // =========================================================
+      const STORAGE_KEY = 'ccna_v11_platform_state_v2';
+      let memoryFallbackStore = null;
+
+      const DOMAINS = [
+        { id: 1, code: '1.0', name: 'Network Fundamentals', weight: 20 },
+        { id: 2, code: '2.0', name: 'Network Access', weight: 20 },
+        { id: 3, code: '3.0', name: 'IP Connectivity', weight: 25 },
+        { id: 4, code: '4.0', name: 'IP Services', weight: 10 },
+        { id: 5, code: '5.0', name: 'Security Fundamentals', weight: 15 },
+        { id: 6, code: '6.0', name: 'Automation & Programmability', weight: 10 }
+      ];
+
+      function createDefaultState() {
+        return {
+          domainStats: {
+            1: { correct: 0, total: 0 },
+            2: { correct: 0, total: 0 },
+            3: { correct: 0, total: 0 },
+            4: { correct: 0, total: 0 },
+            5: { correct: 0, total: 0 },
+            6: { correct: 0, total: 0 }
+          },
+          completedModules: {},
+          completedLabs: {},
+          exsimBest: {}
+        };
+      }
+
+      function loadAppState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return Object.assign(createDefaultState(), parsed);
+          }
+        } catch (err) {
+          if (memoryFallbackStore) return memoryFallbackStore;
+        }
+        return createDefaultState();
+      }
+
+      let state = loadAppState();
+
+      function saveAppState() {
+        memoryFallbackStore = state;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Silently fall back to in-memory store if sandboxed
+        }
+      }
+
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(window._toastTimeout);
+        window._toastTimeout = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2500);
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      // =========================================================
+      // 2. QUESTION BANK (30 VERIFIED CCNA 200-301 v1.1 ITEMS)
+      // =========================================================
+      const QUESTION_BANK = [
+        // Domain 1 (20%)
+        {
+          id: 'q1_1', domain: 1, multi: false,
+          stem: 'A switch port connected to a server shows rapidly increasing "runts" and "late collisions" on a 100Mbps copper interface. What is the root cause?',
+          cli: 'Gi0/1 is up, line protocol is up\n  Full-duplex, 100Mb/s\n  4912 runts, 3840 late collisions',
+          options: [
+            'Duplex mismatch (switch is full-duplex while the server NIC is half-duplex)',
+            'Speed mismatch between 100Mbps and 1000Mbps',
+            'Native VLAN mismatch on an access port',
+            'Single-mode fiber plugged into multimode SFP'
+          ],
+          answer: [0],
+          exp: 'Late collisions and runts (<64 bytes) on Ethernet are classic indicators of a duplex mismatch where one side transmits without CSMA/CD while the other runs half-duplex.'
+        },
+        {
+          id: 'q1_2', domain: 1, multi: false,
+          stem: 'Which IPv6 address type always begins with FE80::/10 and is never forwarded off the local link by routers?',
+          cli: null,
+          options: ['Global Unicast Address', 'Unique Local Address', 'Link-Local Address', 'Anycast Address'],
+          answer: [2],
+          exp: 'Link-Local IPv6 addresses (FE80::/10) are mandatory on every IPv6 interface for NDP and next-hop routing within a single Layer 2 segment.'
+        },
+        {
+          id: 'q1_3', domain: 1, multi: false,
+          stem: 'In a data center Spine-Leaf topology, how do leaf and spine switches connect?',
+          cli: null,
+          options: [
+            'Every leaf switch connects to every spine switch in a full mesh, and leaf switches never connect directly to each other',
+            'Leaf switches connect in a daisy-chain ring using STP',
+            'Endpoints connect directly to spine switches',
+            'Spine switches connect directly to each other for East-West traffic'
+          ],
+          answer: [0],
+          exp: 'Spine-Leaf (Clos) topologies connect every leaf to every spine using Layer 3 ECMP, guaranteeing two-hop East-West latency without STP-blocked links.'
+        },
+        {
+          id: 'q1_4', domain: 1, multi: false,
+          stem: 'Which IEEE Power over Ethernet standard delivers up to 60W (Type 3) or 100W (Type 4) over all four twisted pairs?',
+          cli: null,
+          options: ['IEEE 802.3af', 'IEEE 802.3at', 'IEEE 802.3bt', 'IEEE 802.1Q'],
+          answer: [2],
+          exp: '802.3af supplies 15.4W, 802.3at (PoE+) supplies 30W, and 802.3bt (PoE++) supplies 60W/100W.'
+        },
+        {
+          id: 'q1_5', domain: 1, multi: false,
+          stem: 'What is the usable host IP range for the subnet 192.168.50.64/26?',
+          cli: null,
+          options: [
+            '192.168.50.65 – 192.168.50.126',
+            '192.168.50.65 – 192.168.50.94',
+            '192.168.50.64 – 192.168.50.127',
+            '192.168.50.1 – 192.168.50.254'
+          ],
+          answer: [0],
+          exp: '/26 (255.255.255.192) has block size 64. Network ID is .64, Broadcast is .127, and usable hosts are .65 through .126.'
+        },
+
+        // Domain 2 (20%)
+        {
+          id: 'q2_1', domain: 2, multi: false,
+          stem: 'SW1 sets Native VLAN 10 on its 802.1Q trunk to SW2, while SW2 leaves Native VLAN at default VLAN 1. What happens to VLAN 10 frames sent from SW1 across the trunk?',
+          cli: null,
+          options: [
+            'SW1 sends them untagged, and SW2 places them into VLAN 1 (causing VLAN leakage)',
+            'SW1 tags them with VLAN 10 and SW2 drops them',
+            'The trunk port immediately enters err-disabled state',
+            'DTP automatically changes SW2 native VLAN to 10'
+          ],
+          answer: [0],
+          exp: 'Native VLAN frames traverse 802.1Q trunks untagged. A mismatch causes untagged frames from SW1 VLAN 10 to be accepted into SW2 VLAN 1.'
+        },
+        {
+          id: 'q2_2', domain: 2, multi: false,
+          stem: 'In Rapid PVST+ (802.1w), which port role serves as a standby backup path to the Root Bridge and remains in Discarding state?',
+          cli: null,
+          options: ['Designated Port', 'Alternate Port', 'Backup Port', 'Root Port'],
+          answer: [1],
+          exp: 'An Alternate Port receives superior BPDUs from another switch toward the Root Bridge and provides sub-second failover if the Root Port fails.'
+        },
+        {
+          id: 'q2_3', domain: 2, multi: false,
+          stem: 'SW1 has "channel-group 1 mode passive" configured on Gi0/1-2. Which mode is required on SW2 to form an LACP EtherChannel?',
+          cli: null,
+          options: ['mode active', 'mode passive', 'mode desirable', 'mode auto'],
+          answer: [0],
+          exp: 'LACP uses active/passive modes and requires at least one side to be active. Desirable/auto belong to Cisco PAgP.'
+        },
+        {
+          id: 'q2_4', domain: 2, multi: false,
+          stem: 'Which Spanning Tree feature err-disables a PortFast edge port immediately if any BPDU is received?',
+          cli: null,
+          options: ['Root Guard', 'BPDU Guard', 'Loop Guard', 'BPDU Filter'],
+          answer: [1],
+          exp: 'BPDU Guard protects PortFast access ports by err-disabling the port if a user plugs in a switch sending BPDUs.'
+        },
+        {
+          id: 'q2_5', domain: 2, multi: false,
+          stem: 'Which UDP ports are used by CAPWAP between a Cisco Lightweight AP and a Wireless LAN Controller (WLC)?',
+          cli: null,
+          options: ['UDP 5246 (Control) and UDP 5247 (Data)', 'UDP 1812 and 1813', 'TCP 22 and 23', 'UDP 67 and 68'],
+          answer: [0],
+          exp: 'CAPWAP uses UDP 5246 for control plane management and UDP 5247 for encapsulated wireless client data.'
+        },
+
+        // Domain 3 (25%)
+        {
+          id: 'q3_1', domain: 3, multi: false,
+          stem: 'A router receives a packet for 10.20.30.45. Based on the routing table below, which next-hop IP wins?',
+          cli: 'O    10.20.0.0/16 [110/20] via 192.168.1.1\nS    10.20.30.0/24 [1/0] via 192.168.1.2\nD    10.20.30.32/27 [90/3072] via 192.168.1.3',
+          options: [
+            '192.168.1.3 (EIGRP /27 is the Longest Prefix Match)',
+            '192.168.1.2 (Static has lowest AD 1)',
+            '192.168.1.1 (OSPF /16)',
+            'Packets are dropped'
+          ],
+          answer: [0],
+          exp: 'Routers always select Longest Prefix Match FIRST (/27 beats /24 and /16) before comparing Administrative Distance.'
+        },
+        {
+          id: 'q3_2', domain: 3, multi: false,
+          stem: 'R1 and R2 fail to form an OSPFv2 neighbor adjacency on Gi0/0. Inspect the parameters below—what is the cause?',
+          cli: 'R1 Gi0/0: 10.1.1.1 255.255.255.252 | area 0 | hello 10 dead 40\nR2 Gi0/0: 10.1.1.2 255.255.255.248 | area 0 | hello 10 dead 40',
+          options: [
+            'Mismatched subnet masks (/30 vs /29) on the shared broadcast segment',
+            'OSPF requires matching Router IDs',
+            'Hello timer must be 30 seconds on GigabitEthernet',
+            'Area 0 cannot be used on point-to-point links'
+          ],
+          answer: [0],
+          exp: 'OSPF requires matching subnet masks, Area IDs, Hello/Dead timers, MTU, and authentication, plus unique Router IDs.'
+        },
+        {
+          id: 'q3_3', domain: 3, multi: false,
+          stem: 'Which command configures a floating static default route via 198.51.100.2 that only activates if OSPF (AD 110) fails?',
+          cli: null,
+          options: [
+            'ip route 0.0.0.0 0.0.0.0 198.51.100.2 115',
+            'ip route 0.0.0.0 0.0.0.0 198.51.100.2 1',
+            'ip route 0.0.0.0 0.0.0.0 198.51.100.2 90',
+            'ip route 0.0.0.0 0.0.0.0 198.51.100.2 110'
+          ],
+          answer: [0],
+          exp: 'A floating static route needs an Administrative Distance higher than OSPF (110), such as 115.'
+        },
+        {
+          id: 'q3_4', domain: 3, multi: false,
+          stem: 'A router has no manual OSPF router-id configured. It has Loopback0 (10.1.1.1/32), Loopback1 (172.16.5.1/32), and Gi0/0 (203.0.113.1/30, up/up). What OSPF Router ID is chosen?',
+          cli: null,
+          options: ['172.16.5.1', '203.0.113.1', '10.1.1.1', '0.0.0.0'],
+          answer: [0],
+          exp: 'OSPF picks manual router-id first, then the highest UP Loopback IP (172.16.5.1), then the highest UP physical IP.'
+        },
+        {
+          id: 'q3_5', domain: 3, multi: false,
+          stem: 'In HSRP, which router becomes Active when both routers have default priority (100) and R2 has "standby 1 priority 150" configured?',
+          cli: null,
+          options: [
+            'R2 (highest HSRP priority wins Active role)',
+            'R1 (lowest HSRP priority wins)',
+            'Both load-balance 50/50',
+            'Neither until OSPF converges'
+          ],
+          answer: [0],
+          exp: 'HSRP elects the router with the highest priority (150 > default 100) as Active gateway.'
+        },
+
+        // Domain 4 (10%)
+        {
+          id: 'q4_1', domain: 4, multi: false,
+          stem: 'Why does the NAT configuration below only allow ONE internal host to access the internet at a time?',
+          cli: 'access-list 1 permit 10.10.0.0 0.0.255.255\nip nat inside source list 1 interface GigabitEthernet0/1',
+          options: [
+            'The "overload" keyword is missing at the end of the NAT rule to enable PAT',
+            'The wildcard mask must be 255.255.0.0',
+            'Static NAT cannot use an exit interface',
+            'Access-list 1 must be an extended ACL'
+          ],
+          answer: [0],
+          exp: 'Adding "overload" enables Port Address Translation (PAT), allowing thousands of hosts to share one outside IP via unique Layer 4 ports.'
+        },
+        {
+          id: 'q4_2', domain: 4, multi: false,
+          stem: 'Where must "ip helper-address 10.99.99.50" be configured so VLAN 20 clients can reach a remote DHCP server?',
+          cli: null,
+          options: [
+            'On the router/SVI gateway interface facing VLAN 20 clients',
+            'On the router interface facing the DHCP server',
+            'Globally on the Layer 2 access switch',
+            'On the DHCP server NIC'
+          ],
+          answer: [0],
+          exp: 'ip helper-address listens for client DHCP broadcasts on the gateway interface and relays them as unicast to the DHCP server.'
+        },
+        {
+          id: 'q4_3', domain: 4, multi: false,
+          stem: 'When "logging trap 4" is configured on a Cisco router, which Syslog severity levels are sent to the Syslog server?',
+          cli: null,
+          options: [
+            'Levels 0 through 4 (Emergencies, Alerts, Critical, Errors, Warnings)',
+            'Only Level 4 (Warnings)',
+            'Levels 4 through 7',
+            'Levels 0 through 7'
+          ],
+          answer: [0],
+          exp: 'Syslog severity runs from 0 (most severe) to 7 (debugging). Setting trap 4 sends level 4 and all more severe levels (0–4).'
+        },
+        {
+          id: 'q4_4', domain: 4, multi: false,
+          stem: 'Which two global settings are mandatory before a Cisco router will execute "crypto key generate rsa" for SSH?',
+          cli: null,
+          options: [
+            'A non-default hostname and an ip domain-name',
+            'enable secret and service password-encryption',
+            'ip ssh version 2 and transport input ssh',
+            'TACACS+ and NTP'
+          ],
+          answer: [0],
+          exp: 'IOS names the RSA key pair <hostname>.<domain-name>, so both must be configured first.'
+        },
+
+        // Domain 5 (15%)
+        {
+          id: 'q5_1', domain: 5, multi: false,
+          stem: 'Which feature must be enabled and trusting uplink trunks before Dynamic ARP Inspection (DAI) can validate DHCP clients?',
+          cli: null,
+          options: ['DHCP Snooping', 'PortFast', 'Root Guard', 'LLDP'],
+          answer: [0],
+          exp: 'DAI inspects ARP packets against the DHCP Snooping Binding Table; without DHCP Snooping, DAI drops legitimate DHCP client ARP traffic.'
+        },
+        {
+          id: 'q5_2', domain: 5, multi: false,
+          stem: 'Which Port Security violation mode drops unauthorized frames, increments the violation counter, sends a Syslog alert, and keeps the port UP?',
+          cli: null,
+          options: ['restrict', 'shutdown', 'protect', 'err-disable'],
+          answer: [0],
+          exp: 'shutdown err-disables the port; restrict drops + logs/increments counters; protect drops silently.'
+        },
+        {
+          id: 'q5_3', domain: 5, multi: false,
+          stem: 'Where should a Standard IPv4 ACL (1–99) be placed according to Cisco best practices?',
+          cli: null,
+          options: [
+            'As close to the destination as possible (since it only filters by source IP)',
+            'As close to the source as possible',
+            'Always outbound on WAN interfaces',
+            'On Loopback0'
+          ],
+          answer: [0],
+          exp: 'Because Standard ACLs only match source IP, placing them near the source would block traffic to all destinations.'
+        },
+        {
+          id: 'q5_4', domain: 5, multi: false,
+          stem: 'How does TACACS+ differ from RADIUS?',
+          cli: null,
+          options: [
+            'TACACS+ uses TCP 49, encrypts the entire packet, and separates Authentication, Authorization, and Accounting',
+            'TACACS+ uses UDP 1812 and only encrypts passwords',
+            'RADIUS is Cisco proprietary and encrypts the full payload',
+            'TACACS+ cannot authorize individual CLI commands'
+          ],
+          answer: [0],
+          exp: 'TACACS+ uses TCP 49, encrypts the full packet body, and decouples AAA for granular CLI command authorization.'
+        },
+        {
+          id: 'q5_5', domain: 5, multi: false,
+          stem: 'Which wireless security protocol uses Simultaneous Authentication of Equals (SAE) to defeat offline dictionary attacks?',
+          cli: null,
+          options: ['WPA3-Personal', 'WPA2-Personal (PSK)', 'WEP', 'Open Auth'],
+          answer: [0],
+          exp: 'WPA3-Personal replaces the WPA2 PSK 4-way handshake with SAE (Dragonfly) and requires Protected Management Frames.'
+        },
+
+        // Domain 6 (10%)
+        {
+          id: 'q6_1', domain: 6, multi: false,
+          stem: 'In controller-based SDN (Cisco Catalyst Center), which API layer pushes configurations DOWN from the controller to switches and routers?',
+          cli: null,
+          options: ['Southbound API (NETCONF, RESTCONF, SSH)', 'Northbound API', 'Data Plane ASIC', 'East-West BGP'],
+          answer: [0],
+          exp: 'Southbound APIs communicate from the SDN controller down to network devices; Northbound APIs connect apps above the controller.'
+        },
+        {
+          id: 'q6_2', domain: 6, multi: false,
+          stem: 'Which HTTP verb maps to the CRUD "Create" operation in a REST API?',
+          cli: null,
+          options: ['POST', 'GET', 'PUT', 'DELETE'],
+          answer: [0],
+          exp: 'POST = Create, GET = Read, PUT/PATCH = Update, DELETE = Delete.'
+        },
+        {
+          id: 'q6_3', domain: 6, multi: false,
+          stem: 'Which configuration management tool is agentless, uses human-readable YAML playbooks, and pushes changes over SSH?',
+          cli: null,
+          options: ['Ansible', 'Puppet', 'Chef', 'Terraform'],
+          answer: [0],
+          exp: 'Ansible is agentless, uses YAML playbooks, and pushes tasks over SSH/NETCONF.'
+        },
+        {
+          id: 'q6_4', domain: 6, multi: false,
+          stem: 'In CCNA 200-301 v1.1 NetOps, what is the role of Predictive AI compared to Generative AI?',
+          cli: null,
+          options: [
+            'Predictive AI baselines historical telemetry to forecast anomalies; Generative AI creates new config snippets, summaries, or scripts from prompts',
+            'Predictive AI writes Python code; Generative AI switches Ethernet frames',
+            'Both are identical terms for static SNMP traps',
+            'Generative AI replaces OSPF routing tables'
+          ],
+          answer: [0],
+          exp: 'Predictive AI/ML forecasts anomalies from historical baseline data, while Generative AI synthesizes text, configs, and playbooks.'
+        },
+        {
+          id: 'q6_5', domain: 6, multi: false,
+          stem: 'Which REST API authentication method sends "Authorization: Bearer <token>" in the HTTP header after initial login?',
+          cli: null,
+          options: ['Bearer Token / OAuth 2.0', 'Basic Auth', 'Telnet Cleartext', 'SNMP Community String'],
+          answer: [0],
+          exp: 'Bearer Token / OAuth 2.0 issues a short-lived token passed via Authorization: Bearer <token>.'
+        }
+      ];
+
+      // Multi-select extras for ExSim Exams
+      const EXSIM_EXTRA_MULTI = [
+        {
+          id: 'ex_m1', domain: 3, multi: true,
+          stem: 'Which TWO conditions prevent two routers on an Ethernet segment from forming a FULL OSPFv2 neighbor adjacency? (Choose two.)',
+          cli: null,
+          options: [
+            'Mismatched subnet masks on the shared Ethernet link',
+            'Duplicate OSPF Router IDs',
+            'Different OSPF Process IDs (Process 1 vs Process 2)',
+            'One router having priority 0 and the other priority 1'
+          ],
+          answer: [0, 1],
+          exp: 'Mismatched subnet masks and duplicate Router IDs both prevent adjacency. Process IDs are locally significant, and priority 0 simply makes a router DROTHER.'
+        },
+        {
+          id: 'ex_m2', domain: 5, multi: true,
+          stem: 'Which TWO statements accurately describe Extended IPv4 Access Control Lists? (Choose two.)',
+          cli: null,
+          options: [
+            'They use numbered ranges 100–199 and 2000–2699',
+            'They can filter traffic by source IP, destination IP, and TCP/UDP port numbers',
+            'They should be placed as close to the destination as possible',
+            'They do not include an implicit deny any at the end'
+          ],
+          answer: [0, 1],
+          exp: 'Extended ACLs use 100–199 / 2000–2699, match L3 + L4 fields, should be placed closest to the SOURCE, and still end with an implicit deny any.'
+        }
+      ];
+
+      // =========================================================
+      // 3. TAB NAVIGATION & COUNTDOWN
+      // =========================================================
+      function switchTab(tabId) {
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'panel-' + tabId);
+        });
+
+        if (tabId === 'radar') renderRadar();
+        if (tabId === 'course') renderCourse();
+        if (tabId === 'exsim') renderExSimMenu();
+        if (tabId === 'pt') renderPacketTracer();
+      }
+
+      function updateCutoffCountdown() {
+        const cutoff = new Date('2027-02-02T23:59:59');
+        const now = new Date();
+        const days = Math.max(0, Math.ceil((cutoff - now) / (1000 * 60 * 60 * 24)));
+        const pill = document.getElementById('cutoff-countdown');
+        if (pill) pill.textContent = days + ' Days Left Until Feb 2, 2027 v1.1 Cutoff';
+      }
+
+      // =========================================================
+      // 4. TAB 1: READINESS RADAR RENDERER
+      // =========================================================
+      function renderRadar() {
+        let weightedReadiness = 0;
+        let totalCorrect = 0;
+        let totalAnswered = 0;
+        let masteredCount = 0;
+
+        DOMAINS.forEach(function (d) {
+          const st = state.domainStats[d.id] || { correct: 0, total: 0 };
+          totalCorrect += st.correct;
+          totalAnswered += st.total;
+          if (st.total > 0) {
+            const pct = (st.correct / st.total) * 100;
+            weightedReadiness += pct * (d.weight / 100);
+            if (pct >= 80) masteredCount++;
+          }
+        });
+
+        const overallPct = totalAnswered === 0 ? 0 : Math.round(weightedReadiness);
+        const rawPct = totalAnswered === 0 ? 0 : Math.round((totalCorrect / totalAnswered) * 100);
+        const modsDone = Object.values(state.completedModules || {}).filter(Boolean).length;
+        const labsDone = Object.values(state.completedLabs || {}).filter(Boolean).length;
+
+        document.getElementById('kpi-readiness').textContent = overallPct + '%';
+        document.getElementById('kpi-readiness-note').textContent = totalAnswered === 0
+          ? 'Take diagnostic to calibrate'
+          : (overallPct >= 82 ? 'Exam-Ready Target Met!' : 'Keep drilling weak domains');
+        document.getElementById('kpi-answered').textContent = String(totalAnswered);
+        document.getElementById('kpi-accuracy').textContent = rawPct + '% Raw Accuracy';
+        document.getElementById('kpi-mastered').textContent = masteredCount + ' / 6';
+        document.getElementById('kpi-course-labs').textContent = (modsDone + labsDone) + ' / 10';
+
+        // Domain Bars
+        const barsHtml = DOMAINS.map(function (d) {
+          const st = state.domainStats[d.id] || { correct: 0, total: 0 };
+          const pct = st.total === 0 ? 0 : Math.round((st.correct / st.total) * 100);
+          const color = st.total === 0 ? '#475569' : (pct >= 80 ? 'var(--emerald)' : (pct >= 60 ? 'var(--cisco)' : 'var(--rose)'));
+          const status = st.total === 0 ? 'Not Tested' : (pct + '% (' + st.correct + '/' + st.total + ')');
+          return (
+            '<div style="margin-bottom: 0.95rem;">' +
+              '<div class="flex-row justify-between text-xs">' +
+                '<span><strong style="color: var(--cisco);">' + d.code + '</strong> ' + d.name + ' <span class="text-muted">(' + d.weight + '%)</span></span>' +
+                '<span class="mono" style="color:' + color + '; font-weight:700;">' + status + '</span>' +
+              '</div>' +
+              '<div class="progress-track">' +
+                '<div class="progress-fill" style="width:' + pct + '%; background:' + color + ';"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        document.getElementById('domain-bars-list').innerHTML = barsHtml;
+
+        // Weak Alerts
+        const weakList = DOMAINS.map(function (d) {
+          const st = state.domainStats[d.id] || { correct: 0, total: 0 };
+          const pct = st.total === 0 ? -1 : Math.round((st.correct / st.total) * 100);
+          return Object.assign({}, d, { pct: pct });
+        }).filter(function (d) {
+          return d.pct < 80;
+        }).sort(function (a, b) {
+          if (a.pct === -1 && b.pct !== -1) return 1;
+          if (b.pct === -1 && a.pct !== -1) return -1;
+          if (a.pct !== b.pct) return a.pct - b.pct;
+          return b.weight - a.weight;
+        });
+
+        const weakContainer = document.getElementById('weak-alerts-list');
+        if (weakList.length === 0) {
+          weakContainer.innerHTML = '<div class="feedback-box ok">All 6 domains are at 80%+ mastery! Run ExSim Practice Exams to verify exam-day pacing.</div>';
+        } else {
+          weakContainer.innerHTML = weakList.slice(0, 4).map(function (d) {
+            const label = d.pct === -1 ? 'UNTESTED' : (d.pct + '% SCORE');
+            const badgeClass = d.pct === -1 ? 'badge-amber' : 'badge-rose';
+            return (
+              '<div class="kpi-box flex-row justify-between" style="margin-bottom: 0.65rem;">' +
+                '<div>' +
+                  '<span class="badge ' + badgeClass + '">' + label + '</span> ' +
+                  '<span class="text-xs text-muted mono">Weight: ' + d.weight + '%</span>' +
+                  '<div style="font-weight:700; margin-top:0.25rem;">' + d.code + ' ' + d.name + '</div>' +
+                '</div>' +
+                '<button class="btn btn-secondary drill-dom-btn" data-dom="' + d.id + '">Drill →</button>' +
+              '</div>'
+            );
+          }).join('');
+
+          weakContainer.querySelectorAll('.drill-dom-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const domId = Number(btn.getAttribute('data-dom'));
+              document.getElementById('quiz-domain-filter').value = String(domId);
+              switchTab('quiz');
+              startDomainDrill(domId);
+            });
+          });
+        }
+      }
+
+      // =========================================================
+      // 5. TAB 2: QUIZ ENGINE & INFINITE SUBNETTING GENERATOR
+      // =========================================================
+      let quizSession = {
+        questions: [],
+        index: 0,
+        correct: 0,
+        answered: 0,
+        locked: false
+      };
+
+      function startDiagnosticQuiz() {
+        document.getElementById('mc-quiz-box').classList.remove('hidden');
+        document.getElementById('subnet-lab-box').classList.add('hidden');
+        document.getElementById('quiz-mode-pill').textContent = 'Mode A: Weighted Diagnostic (18 Qs)';
+        setQuizModeButtonActive('btn-mode-diag');
+
+        // Weighted pick: D1(4), D2(4), D3(4), D4(2), D5(2), D6(2) = 18
+        const counts = { 1: 4, 2: 4, 3: 4, 4: 2, 5: 2, 6: 2 };
+        let pool = [];
+        Object.keys(counts).forEach(function (k) {
+          const domId = Number(k);
+          const subset = shuffle(QUESTION_BANK.filter(function (q) { return q.domain === domId; }));
+          pool = pool.concat(subset.slice(0, counts[k]));
+        });
+        quizSession = { questions: shuffle(pool), index: 0, correct: 0, answered: 0, locked: false };
+        renderQuizQuestion();
+      }
+
+      function startWeakAreaDrill() {
+        document.getElementById('mc-quiz-box').classList.remove('hidden');
+        document.getElementById('subnet-lab-box').classList.add('hidden');
+        document.getElementById('quiz-mode-pill').textContent = 'Mode B: Weak-Area Drill';
+        setQuizModeButtonActive('btn-mode-weak');
+
+        const sortedDoms = DOMAINS.slice().sort(function (a, b) {
+          const sa = state.domainStats[a.id];
+          const sb = state.domainStats[b.id];
+          const pa = sa.total === 0 ? 50 : (sa.correct / sa.total) * 100;
+          const pb = sb.total === 0 ? 50 : (sb.correct / sb.total) * 100;
+          return pa - pb;
+        });
+        const weakIds = [sortedDoms[0].id, sortedDoms[1].id, sortedDoms[2].id];
+        const pool = shuffle(QUESTION_BANK.filter(function (q) { return weakIds.indexOf(q.domain) !== -1; })).slice(0, 10);
+        quizSession = { questions: pool, index: 0, correct: 0, answered: 0, locked: false };
+        renderQuizQuestion();
+      }
+
+      function startDomainDrill(domId) {
+        document.getElementById('mc-quiz-box').classList.remove('hidden');
+        document.getElementById('subnet-lab-box').classList.add('hidden');
+        document.getElementById('quiz-mode-pill').textContent = 'Domain ' + domId + '.0 Focused Drill';
+        const pool = shuffle(QUESTION_BANK.filter(function (q) { return q.domain === domId; }));
+        quizSession = { questions: pool, index: 0, correct: 0, answered: 0, locked: false };
+        renderQuizQuestion();
+      }
+
+      function setQuizModeButtonActive(activeId) {
+        ['btn-mode-diag', 'btn-mode-weak', 'btn-mode-sub'].forEach(function (id) {
+          const btn = document.getElementById(id);
+          if (!btn) return;
+          btn.className = (id === activeId) ? 'btn btn-primary' : 'btn btn-secondary';
+        });
+      }
+
+      function renderQuizQuestion() {
+        const q = quizSession.questions[quizSession.index];
+        if (!q) return;
+        quizSession.locked = false;
+
+        const dom = DOMAINS.find(function (d) { return d.id === q.domain; });
+        document.getElementById('quiz-domain-pill').textContent = dom.code + ' ' + dom.name;
+        document.getElementById('quiz-q-counter').textContent = (quizSession.index + 1) + ' / ' + quizSession.questions.length;
+        document.getElementById('quiz-score-counter').textContent = quizSession.correct + '/' + quizSession.answered;
+        document.getElementById('quiz-question-stem').textContent = q.stem;
+        document.getElementById('quiz-complete-banner').textContent = '';
+
+        const cliEl = document.getElementById('quiz-cli-output');
+        if (q.cli) {
+          cliEl.textContent = q.cli;
+          cliEl.classList.remove('hidden');
+        } else {
+          cliEl.classList.add('hidden');
+        }
+
+        const fb = document.getElementById('quiz-feedback');
+        fb.classList.add('hidden');
+        const nextBtn = document.getElementById('btn-quiz-next');
+        nextBtn.disabled = true;
+        nextBtn.textContent = (quizSession.index === quizSession.questions.length - 1) ? 'Complete Quiz ✓' : 'Next Question →';
+
+        const optsEl = document.getElementById('quiz-options-list');
+        optsEl.innerHTML = q.options.map(function (opt, idx) {
+          return (
+            '<button class="option-btn" data-idx="' + idx + '">' +
+              '<span class="opt-tag">' + String.fromCharCode(65 + idx) + '</span>' +
+              '<span>' + opt + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        optsEl.querySelectorAll('.option-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            handleQuizOptionClick(Number(btn.getAttribute('data-idx')));
+          });
+        });
+      }
+
+      function handleQuizOptionClick(chosenIdx) {
+        if (quizSession.locked) return;
+        quizSession.locked = true;
+
+        const q = quizSession.questions[quizSession.index];
+        const correctIdx = q.answer[0];
+        const isCorrect = chosenIdx === correctIdx;
+
+        quizSession.answered++;
+        if (isCorrect) quizSession.correct++;
+
+        state.domainStats[q.domain].total++;
+        if (isCorrect) state.domainStats[q.domain].correct++;
+        saveAppState();
+
+        document.getElementById('quiz-score-counter').textContent = quizSession.correct + '/' + quizSession.answered;
+
+        document.querySelectorAll('#quiz-options-list .option-btn').forEach(function (btn) {
+          const idx = Number(btn.getAttribute('data-idx'));
+          btn.disabled = true;
+          if (idx === correctIdx) btn.classList.add('correct');
+          else if (idx === chosenIdx && !isCorrect) btn.classList.add('wrong');
+        });
+
+        const fb = document.getElementById('quiz-feedback');
+        fb.classList.remove('hidden', 'ok', 'bad');
+        fb.classList.add(isCorrect ? 'ok' : 'bad');
+        fb.innerHTML = '<strong>' + (isCorrect ? '✓ Correct: ' : '✗ Incorrect: ') + '</strong>' + q.exp;
+
+        document.getElementById('btn-quiz-next').disabled = false;
+      }
+
+      // Mode C: Infinite IPv4 Subnetting & Wildcard Mask Generator
+      let currentSubnetProblem = null;
+      let subStreak = 0;
+      let subSolved = 0;
+
+      function openSubnettingLab() {
+        document.getElementById('mc-quiz-box').classList.add('hidden');
+        document.getElementById('subnet-lab-box').classList.remove('hidden');
+        setQuizModeButtonActive('btn-mode-sub');
+        generateNewSubnetProblem();
+      }
+
+      function intToIp(num) {
+        return [
+          (num >>> 24) & 255,
+          (num >>> 16) & 255,
+          (num >>> 8) & 255,
+          num & 255
+        ].join('.');
+      }
+
+      function generateNewSubnetProblem() {
+        const cidr = Math.floor(Math.random() * 14) + 17; // /17 to /30
+        const o1 = 10;
+        const o2 = Math.floor(Math.random() * 256);
+        const o3 = Math.floor(Math.random() * 256);
+        const o4 = Math.floor(Math.random() * 254) + 1;
+
+        const ipInt = (((o1 << 24) >>> 0) + (o2 << 16) + (o3 << 8) + o4) >>> 0;
+        const maskInt = (0xffffffff << (32 - cidr)) >>> 0;
+        const netInt = (ipInt & maskInt) >>> 0;
+        const bcastInt = (netInt | (~maskInt >>> 0)) >>> 0;
+        const wildInt = (~maskInt) >>> 0;
+
+        const ipStr = intToIp(ipInt);
+        const maskStr = intToIp(maskInt);
+        const netStr = intToIp(netInt);
+        const bcastStr = intToIp(bcastInt);
+        const wildStr = intToIp(wildInt);
+
+        const types = ['network', 'broadcast', 'wildcard'];
+        const kind = types[Math.floor(Math.random() * types.length)];
+
+        const interestingOctet = cidr >= 24 ? 4 : 3;
+        const maskOctetVal = Number(maskStr.split('.')[interestingOctet - 1]);
+        const blockSize = 256 - maskOctetVal;
+
+        if (kind === 'network') {
+          currentSubnetProblem = {
+            answer: netStr,
+            math: 'Mask /' + cidr + ' = ' + maskStr + '. Interesting octet #' + interestingOctet + ' has mask ' + maskOctetVal +
+                  ' -> Block size = 256 - ' + maskOctetVal + ' = ' + blockSize + '. Network ID = ' + netStr + ' (Broadcast = ' + bcastStr + ').'
+          };
+          document.getElementById('sub-prompt').textContent = 'Calculate the Network ID for ' + ipStr + '/' + cidr + ':';
+          document.getElementById('sub-givens').textContent = 'Host IPv4 : ' + ipStr + '\nCIDR      : /' + cidr + ' (' + maskStr + ')';
+        } else if (kind === 'broadcast') {
+          currentSubnetProblem = {
+            answer: bcastStr,
+            math: 'Mask /' + cidr + ' = ' + maskStr + '. Block size = ' + blockSize + '. Network ID is ' + netStr +
+                  ', next subnet starts at block +' + blockSize + ', so Broadcast = ' + bcastStr + '.'
+          };
+          document.getElementById('sub-prompt').textContent = 'Calculate the Broadcast Address for ' + ipStr + '/' + cidr + ':';
+          document.getElementById('sub-givens').textContent = 'Host IPv4 : ' + ipStr + '\nCIDR      : /' + cidr + ' (' + maskStr + ')';
+        } else {
+          currentSubnetProblem = {
+            answer: wildStr,
+            math: 'Subtract each octet of Subnet Mask (' + maskStr + ') from 255.255.255.255 -> Wildcard Mask = ' + wildStr + '.'
+          };
+          document.getElementById('sub-prompt').textContent = 'Enter the Cisco ACL Wildcard Mask for subnet mask ' + maskStr + ' (/' + cidr + '):';
+          document.getElementById('sub-givens').textContent = 'Target Subnet : ' + netStr + '/' + cidr + '\nSubnet Mask   : ' + maskStr;
+        }
+
+        document.getElementById('sub-user-input').value = '';
+        document.getElementById('sub-feedback').classList.add('hidden');
+      }
+
+      function checkSubnetAnswer() {
+        if (!currentSubnetProblem) return;
+        const raw = document.getElementById('sub-user-input').value.trim();
+        if (!raw) {
+          showToast('Type an IPv4 address or wildcard mask first.');
+          return;
+        }
+        const ok = raw === currentSubnetProblem.answer;
+        subSolved++;
+        if (ok) {
+          subStreak++;
+          state.domainStats[1].correct++;
+        } else {
+          subStreak = 0;
+        }
+        state.domainStats[1].total++;
+        saveAppState();
+
+        document.getElementById('sub-streak').textContent = String(subStreak);
+        document.getElementById('sub-solved').textContent = String(subSolved);
+
+        const fb = document.getElementById('sub-feedback');
+        fb.classList.remove('hidden', 'ok', 'bad');
+        fb.classList.add(ok ? 'ok' : 'bad');
+        fb.innerHTML = '<strong>' + (ok ? '✓ Exact Match! ' : '✗ Expected: ' + currentSubnetProblem.answer + '. ') + '</strong>' + currentSubnetProblem.math;
+      }
+
+      // =========================================================
+      // 6. TAB 3: NETACAD MODULAR COURSE (6 MODULES)
+      // =========================================================
+      const COURSE_DATA = [
+        {
+          id: 1, domainId: 1,
+          title: 'Module 1: Network Fundamentals, Spine-Leaf & IPv6',
+          lesson: '<p><strong>Enterprise &amp; Spine-Leaf Topologies:</strong> Traditional three-tier networks separate Access, Distribution, and Core layers. Data center Spine-Leaf (Clos) topologies connect every Leaf switch to every Spine switch in a full mesh using Layer 3 ECMP, ensuring predictable 2-hop East-West latency without Spanning Tree blocking.</p><p style="margin-top:0.6rem;"><strong>Physical Diagnostics &amp; IPv6:</strong> Late collisions and runts indicate a duplex mismatch. IPv6 Global Unicast uses <code class="mono">2000::/3</code>, Unique Local uses <code class="mono">FC00::/7</code> (<code class="mono">FD00::/8</code>), and mandatory Link-Local uses <code class="mono">FE80::/10</code>.</p>',
+          cli: 'Switch# show interfaces GigabitEthernet0/1\nSwitch# show interfaces status\nRouter(config)# ipv6 unicast-routing\nRouter(config-if)# ipv6 address 2001:DB8:10::1/64\nRouter# show ipv6 interface brief',
+          checkpoint: [
+            { q: 'Which IPv6 address prefix is mandatory on every IPv6-enabled interface and non-routable off-link?', opts: ['2000::/3', 'FE80::/10', 'FF00::/8'], ans: 1 },
+            { q: 'Which PoE standard delivers up to 60W or 100W over all four twisted pairs?', opts: ['802.3af', '802.3at', '802.3bt'], ans: 2 },
+            { q: 'How many usable host IPv4 addresses exist in a /27 subnet?', opts: ['30', '32', '62'], ans: 0 }
+          ]
+        },
+        {
+          id: 2, domainId: 2,
+          title: 'Module 2: VLANs, 802.1Q Trunks, Rapid PVST+ & Wireless',
+          lesson: '<p><strong>802.1Q Trunking &amp; Inter-VLAN Routing:</strong> 802.1Q inserts a 4-byte VLAN tag on all trunk traffic except the Native VLAN. Router-on-a-Stick uses <code class="mono">encapsulation dot1Q &lt;vlan&gt;</code> on subinterfaces, while Layer 3 switches use SVIs plus global <code class="mono">ip routing</code>.</p><p style="margin-top:0.6rem;"><strong>Rapid PVST+ &amp; Wireless:</strong> Root Bridge is elected by lowest Bridge ID (Priority + MAC). Enable <code class="mono">PortFast</code> and <code class="mono">BPDU Guard</code> on access ports. Lightweight APs connect to a WLC via CAPWAP (UDP 5246/5247).</p>',
+          cli: 'Switch(config)# vlan 10\nSwitch(config-vlan)# name ENGINEERING\nSwitch(config)# interface range Gi0/1 - 2\nSwitch(config-if-range)# channel-group 1 mode active\nSwitch(config)# interface Port-channel 1\nSwitch(config-if)# switchport mode trunk\nSwitch(config-if)# switchport trunk native vlan 99',
+          checkpoint: [
+            { q: 'Which Rapid PVST+ port role serves as a standby backup path to the Root Bridge?', opts: ['Alternate Port', 'Backup Port', 'Designated Port'], ans: 0 },
+            { q: 'Which LACP mode combination forms an EtherChannel?', opts: ['passive + passive', 'active + passive', 'auto + desirable'], ans: 1 },
+            { q: 'Which CAPWAP UDP ports connect a Lightweight AP to a WLC?', opts: ['UDP 5246 & 5247', 'UDP 1812 & 1813', 'TCP 443 & 8443'], ans: 0 }
+          ]
+        },
+        {
+          id: 3, domainId: 3,
+          title: 'Module 3: Routing Logic, Single-Area OSPFv2 & HSRP',
+          lesson: '<p><strong>Forwarding Decision Order:</strong> Routers always pick (1) <strong>Longest Prefix Match</strong> first, then (2) <strong>Lowest Administrative Distance</strong> (Connected 0, Static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120), then (3) <strong>Lowest Metric</strong>.</p><p style="margin-top:0.6rem;"><strong>OSPFv2 &amp; HSRP:</strong> OSPF neighbors must match Area ID, subnet mask, Hello/Dead timers (10s/40s), authentication, and MTU, with unique Router IDs. HSRP elects the router with the highest priority (default 100) as Active gateway.</p>',
+          cli: 'Router(config)# router ospf 1\nRouter(config-router)# router-id 1.1.1.1\nRouter(config-router)# network 10.0.0.0 0.0.0.3 area 0\nRouter(config-router)# passive-interface GigabitEthernet0/1\nRouter(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1 115',
+          checkpoint: [
+            { q: 'Does an OSPF /28 route (AD 110) beat a Static /24 route (AD 1) for a matching host IP?', opts: ['Yes, Longest Prefix Match wins first', 'No, Static AD 1 wins', 'They load-balance'], ans: 0 },
+            { q: 'What is the default Administrative Distance of OSPFv2?', opts: ['90', '110', '120'], ans: 1 },
+            { q: 'What is the default HSRP priority value?', opts: ['1', '100', '255'], ans: 1 }
+          ]
+        },
+        {
+          id: 4, domainId: 4,
+          title: 'Module 4: IP Services — PAT Overload, DHCP Relay, Syslog & SSH',
+          lesson: '<p><strong>PAT &amp; DHCP Relay:</strong> Port Address Translation maps internal subnets to one outside IP using <code class="mono">overload</code>. Use <code class="mono">ip helper-address &lt;server-ip&gt;</code> on client gateway interfaces to forward DHCP broadcasts across routers.</p><p style="margin-top:0.6rem;"><strong>Syslog &amp; SSH:</strong> Syslog levels run 0–7 (Emergencies, Alerts, Critical, Errors, Warnings, Notifications, Informational, Debugging). SSH requires a non-default <code class="mono">hostname</code> and <code class="mono">ip domain-name</code> before generating RSA keys.</p>',
+          cli: 'Router(config)# interface Gi0/0\nRouter(config-if)# ip nat inside\nRouter(config-if)# ip helper-address 10.99.99.50\nRouter(config)# interface Gi0/1\nRouter(config-if)# ip nat outside\nRouter(config)# access-list 1 permit 10.10.0.0 0.0.255.255\nRouter(config)# ip nat inside source list 1 interface Gi0/1 overload',
+          checkpoint: [
+            { q: 'Which keyword enables Many-to-1 Port Address Translation (PAT) on Cisco IOS?', opts: ['overload', 'pool', 'static'], ans: 0 },
+            { q: 'Which Syslog severity levels are sent when "logging trap 3" is configured?', opts: ['Levels 0–3', 'Only Level 3', 'Levels 3–7'], ans: 0 },
+            { q: 'Which transport protocol and port does NTP use?', opts: ['UDP 123', 'TCP 22', 'UDP 514'], ans: 0 }
+          ]
+        },
+        {
+          id: 5, domainId: 5,
+          title: 'Module 5: Security — ACLs, Port Security, DAI & AAA',
+          lesson: '<p><strong>ACLs &amp; AAA:</strong> Place Standard ACLs (1–99) closest to the destination; place Extended ACLs (100–199) closest to the source. TACACS+ (TCP 49) encrypts the full packet and separates AAA, whereas RADIUS (UDP 1812/1813) only encrypts the password.</p><p style="margin-top:0.6rem;"><strong>Layer 2 Hardening:</strong> Enable DHCP Snooping (with <code class="mono">ip dhcp snooping trust</code> on uplinks) so Dynamic ARP Inspection (DAI) has a valid binding table to prevent ARP spoofing.</p>',
+          cli: 'Switch(config)# ip dhcp snooping\nSwitch(config)# ip dhcp snooping vlan 10\nSwitch(config)# ip arp inspection vlan 10\nSwitch(config)# interface Gi0/1\nSwitch(config-if)# ip dhcp snooping trust\nSwitch(config-if)# ip arp inspection trust',
+          checkpoint: [
+            { q: 'Which feature must be active to populate the binding table used by Dynamic ARP Inspection (DAI)?', opts: ['DHCP Snooping', 'PortFast', 'CDP'], ans: 0 },
+            { q: 'Where should an Extended IPv4 ACL be placed?', opts: ['Closest to the source', 'Closest to the destination', 'On Loopback0'], ans: 0 },
+            { q: 'Which Port Security violation mode increments counters and sends Syslog alerts without err-disabling the port?', opts: ['restrict', 'shutdown', 'protect'], ans: 0 }
+          ]
+        },
+        {
+          id: 6, domainId: 6,
+          title: 'Module 6: SDN, REST APIs, Ansible & CCNA v1.1 AI Operations',
+          lesson: '<p><strong>SDN &amp; REST APIs:</strong> Controller-based SDN centralizes the Control Plane in Cisco Catalyst Center. Northbound REST APIs connect applications above the controller (POST=Create, GET=Read, PUT/PATCH=Update, DELETE=Delete), while Southbound APIs (NETCONF, RESTCONF, SSH) configure devices.</p><p style="margin-top:0.6rem;"><strong>Automation &amp; v1.1 AI:</strong> Ansible is agentless and uses YAML playbooks over SSH. Predictive AI/ML detects anomalies from historical telemetry baselines, while Generative AI synthesizes config templates and troubleshooting summaries.</p>',
+          cli: '# REST CRUD Mapping: POST=Create | GET=Read | PUT=Update | DELETE=Delete\n# JSON Payload Example:\n{\n  "device": "SW1",\n  "vlans": [10, 20, 99],\n  "ospf_active": true\n}',
+          checkpoint: [
+            { q: 'Which HTTP method corresponds to the CRUD "Read" operation in REST APIs?', opts: ['GET', 'POST', 'DELETE'], ans: 0 },
+            { q: 'Which automation tool is agentless and uses YAML playbooks over SSH?', opts: ['Ansible', 'Puppet', 'Chef'], ans: 0 },
+            { q: 'Which AI type forecasts network anomalies from historical telemetry baselines?', opts: ['Predictive AI / ML', 'Generative AI', 'Static Syslog'], ans: 0 }
+          ]
+        }
+      ];
+
+      let activeCourseModId = 1;
+
+      function renderCourse() {
+        const doneCount = Object.values(state.completedModules || {}).filter(Boolean).length;
+        const pct = Math.round((doneCount / COURSE_DATA.length) * 100);
+        document.getElementById('course-pct-label').textContent = pct + '% (' + doneCount + '/6)';
+        document.getElementById('course-progress-fill').style.width = pct + '%';
+
+        const tabsWrap = document.getElementById('course-module-tabs');
+        tabsWrap.innerHTML = COURSE_DATA.map(function (m) {
+          const isActive = m.id === activeCourseModId;
+          const isDone = !!(state.completedModules && state.completedModules[m.id]);
+          return (
+            '<button class="btn ' + (isActive ? 'btn-primary' : 'btn-secondary') + ' course-mod-tab" data-mod="' + m.id + '">' +
+              'Mod ' + m.id + (isDone ? ' ✓' : '') +
+            '</button>'
+          );
+        }).join('');
+
+        tabsWrap.querySelectorAll('.course-mod-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCourseModId = Number(btn.getAttribute('data-mod'));
+            renderCourse();
+          });
+        });
+
+        const mod = COURSE_DATA.find(function (m) { return m.id === activeCourseModId; }) || COURSE_DATA[0];
+        const dom = DOMAINS.find(function (d) { return d.id === mod.domainId; });
+        const modDone = !!(state.completedModules && state.completedModules[mod.id]);
+
+        document.getElementById('mod-domain-tag').textContent = 'Domain ' + dom.code + ' (' + dom.weight + '%)';
+        document.getElementById('mod-heading').textContent = mod.title;
+        document.getElementById('mod-lesson-content').innerHTML = mod.lesson;
+        document.getElementById('mod-cli-examples').textContent = mod.cli;
+
+        const toggleBtn = document.getElementById('btn-toggle-mod-complete');
+        toggleBtn.className = modDone ? 'btn btn-emerald' : 'btn btn-secondary';
+        toggleBtn.textContent = modDone ? '✓ Module Completed' : '○ Mark Module Complete';
+
+        const cpWrap = document.getElementById('mod-checkpoint-list');
+        cpWrap.innerHTML = mod.checkpoint.map(function (cp, qIdx) {
+          return (
+            '<div class="kpi-box" style="margin-bottom:0.75rem;">' +
+              '<div style="font-weight:700; font-size:0.9rem; margin-bottom:0.5rem;">' + (qIdx + 1) + '. ' + cp.q + '</div>' +
+              '<div class="flex-row">' +
+                cp.opts.map(function (opt, oIdx) {
+                  return '<button class="btn btn-secondary cp-opt-btn" data-q="' + qIdx + '" data-o="' + oIdx + '">' + opt + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        cpWrap.querySelectorAll('.cp-opt-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const qIdx = Number(btn.getAttribute('data-q'));
+            const oIdx = Number(btn.getAttribute('data-o'));
+            const cpItem = mod.checkpoint[qIdx];
+            const ok = oIdx === cpItem.ans;
+            btn.className = ok ? 'btn btn-emerald' : 'btn btn-danger';
+            state.domainStats[mod.domainId].total++;
+            if (ok) state.domainStats[mod.domainId].correct++;
+            saveAppState();
+            showToast(ok ? 'Checkpoint answer correct!' : 'Incorrect — check the lesson rules above.');
+          });
+        });
+      }
+
+      // =========================================================
+      // 7. TAB 4: EXSIM PRACTICE EXAMS (2 FULL 15-QUESTION EXAMS)
+      // =========================================================
+      let exsimMode = 'simulation'; // 'simulation' | 'study'
+      let activeExSim = null;
+      let exsimTimer = null;
+      let exsimSeconds = 1800;
+
+      function buildExamQuestions(examKey) {
+        if (examKey === 'examA') {
+          const core = QUESTION_BANK.filter(function (q) { return [1, 2, 3].indexOf(q.domain) !== -1; });
+          return shuffle(core.concat([EXSIM_EXTRA_MULTI[0]])).slice(0, 15);
+        } else {
+          const core = QUESTION_BANK.filter(function (q) { return [4, 5, 6].indexOf(q.domain) !== -1; });
+          const extra = QUESTION_BANK.filter(function (q) { return [2, 3].indexOf(q.domain) !== -1; }).slice(0, 2);
+          return shuffle(core.concat(extra, [EXSIM_EXTRA_MULTI[1]])).slice(0, 15);
+        }
+      }
+
+      function renderExSimMenu() {
+        const bestA = state.exsimBest && state.exsimBest.examA;
+        const bestB = state.exsimBest && state.exsimBest.examB;
+        document.getElementById('exam-a-best').textContent = bestA
+          ? ('Best Scaled Score: ' + bestA + ' / 1000 (' + (bestA >= 825 ? 'PASS' : 'FAIL') + ')')
+          : 'Best Scaled Score: Not attempted';
+        document.getElementById('exam-b-best').textContent = bestB
+          ? ('Best Scaled Score: ' + bestB + ' / 1000 (' + (bestB >= 825 ? 'PASS' : 'FAIL') + ')')
+          : 'Best Scaled Score: Not attempted';
+      }
+
+      function startExSim(examKey) {
+        const questions = buildExamQuestions(examKey);
+        activeExSim = {
+          key: examKey,
+          title: examKey === 'examA' ? 'Exam A: Enterprise Routing, OSPF & Switching' : 'Exam B: Security, IP Services & v1.1 Automation',
+          questions: questions,
+          index: 0,
+          answers: {},
+          revealed: false
+        };
+
+        document.getElementById('exsim-launcher').classList.add('hidden');
+        document.getElementById('exsim-report').classList.add('hidden');
+        document.getElementById('exsim-console').classList.remove('hidden');
+
+        document.getElementById('exsim-console-title').textContent = activeExSim.title;
+        const modeTag = document.getElementById('exsim-console-mode-tag');
+        const revBtn = document.getElementById('btn-exsim-reveal');
+        const noBack = document.getElementById('exsim-noback-msg');
+
+        if (exsimMode === 'simulation') {
+          modeTag.textContent = 'Simulation Mode (No Back)';
+          modeTag.className = 'badge badge-rose';
+          revBtn.classList.add('hidden');
+          noBack.classList.remove('hidden');
+        } else {
+          modeTag.textContent = 'Study Mode';
+          modeTag.className = 'badge badge-amber';
+          revBtn.classList.remove('hidden');
+          noBack.classList.add('hidden');
+        }
+
+        clearInterval(exsimTimer);
+        exsimSeconds = 30 * 60;
+        updateExSimClock();
+        exsimTimer = setInterval(function () {
+          exsimSeconds--;
+          updateExSimClock();
+          if (exsimSeconds <= 0) {
+            clearInterval(exsimTimer);
+            gradeExSimExam();
+          }
+        }, 1000);
+
+        renderExSimItem();
+      }
+
+      function updateExSimClock() {
+        const m = Math.floor(Math.max(0, exsimSeconds) / 60);
+        const s = Math.max(0, exsimSeconds) % 60;
+        document.getElementById('exsim-timer').textContent =
+          (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+      }
+
+      function renderExSimItem() {
+        const q = activeExSim.questions[activeExSim.index];
+        const dom = DOMAINS.find(function (d) { return d.id === q.domain; });
+        activeExSim.revealed = false;
+
+        document.getElementById('exsim-counter').textContent = (activeExSim.index + 1) + ' / ' + activeExSim.questions.length;
+        document.getElementById('exsim-q-domain-tag').textContent = dom.code + ' ' + dom.name;
+        document.getElementById('exsim-q-multi-tag').textContent = q.multi ? ('Multi-Select (Choose ' + q.answer.length + ')') : 'Single Choice';
+        document.getElementById('exsim-q-stem').textContent = q.stem;
+
+        const cliEl = document.getElementById('exsim-q-cli');
+        if (q.cli) {
+          cliEl.textContent = q.cli;
+          cliEl.classList.remove('hidden');
+        } else {
+          cliEl.classList.add('hidden');
+        }
+
+        document.getElementById('exsim-study-exp').classList.add('hidden');
+        document.getElementById('btn-exsim-next').textContent =
+          (activeExSim.index === activeExSim.questions.length - 1) ? 'Grade & Finish Exam ✓' : 'Next Item →';
+
+        const chosen = activeExSim.answers[activeExSim.index] || [];
+        const optsWrap = document.getElementById('exsim-options');
+        optsWrap.innerHTML = q.options.map(function (opt, idx) {
+          const isSel = chosen.indexOf(idx) !== -1;
+          return (
+            '<button class="option-btn ' + (isSel ? 'selected' : '') + '" data-idx="' + idx + '">' +
+              '<span class="opt-tag">' + (isSel ? '✓' : String.fromCharCode(65 + idx)) + '</span>' +
+              '<span>' + opt + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        optsWrap.querySelectorAll('.option-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (activeExSim.revealed) return;
+            const idx = Number(btn.getAttribute('data-idx'));
+            let arr = (activeExSim.answers[activeExSim.index] || []).slice();
+            if (q.multi) {
+              const pos = arr.indexOf(idx);
+              if (pos !== -1) arr.splice(pos, 1);
+              else arr.push(idx);
+            } else {
+              arr = [idx];
+            }
+            activeExSim.answers[activeExSim.index] = arr;
+            renderExSimItem();
+          });
+        });
+      }
+
+      function gradeExSimExam() {
+        clearInterval(exsimTimer);
+        let correctCount = 0;
+        const reviewRows = activeExSim.questions.map(function (q, idx) {
+          const chosen = (activeExSim.answers[idx] || []).slice().sort();
+          const target = q.answer.slice().sort();
+          const ok = chosen.length === target.length && chosen.every(function (v, i) { return v === target[i]; });
+
+          if (ok) correctCount++;
+          state.domainStats[q.domain].total++;
+          if (ok) state.domainStats[q.domain].correct++;
+
+          return { q: q, idx: idx, ok: ok, chosen: chosen, target: target };
+        });
+
+        const total = activeExSim.questions.length;
+        const rawPct = Math.round((correctCount / total) * 100);
+        const scaled = Math.round(300 + (correctCount / total) * 700);
+        const passed = scaled >= 825;
+
+        if (!state.exsimBest) state.exsimBest = {};
+        const prev = state.exsimBest[activeExSim.key] || 0;
+        state.exsimBest[activeExSim.key] = Math.max(prev, scaled);
+        saveAppState();
+
+        document.getElementById('exsim-console').classList.add('hidden');
+        document.getElementById('exsim-report').classList.remove('hidden');
+
+        const badge = document.getElementById('exsim-pass-badge');
+        badge.textContent = passed ? 'PASS (≥ 825)' : 'FAIL (< 825)';
+        badge.className = passed ? 'badge badge-emerald' : 'badge badge-rose';
+
+        document.getElementById('exsim-report-heading').textContent = activeExSim.title + ' — Score Report';
+        document.getElementById('exsim-scaled-val').textContent = String(scaled);
+        document.getElementById('exsim-scaled-val').style.color = passed ? 'var(--emerald)' : 'var(--rose)';
+        document.getElementById('exsim-raw-val').textContent = rawPct + '% (' + correctCount + '/' + total + ')';
+
+        document.getElementById('exsim-review-list').innerHTML = reviewRows.map(function (r) {
+          const correctText = r.target.map(function (i) { return r.q.options[i]; }).join(' | ');
+          return (
+            '<div class="feedback-box ' + (r.ok ? 'ok' : 'bad') + '">' +
+              '<div class="mono text-xs mb-1"><strong>' + (r.ok ? '✓ CORRECT' : '✗ MISSED') + ' — Item #' + (r.idx + 1) + '</strong></div>' +
+              '<div style="font-weight:700; margin-bottom:0.35rem;">' + r.q.stem + '</div>' +
+              '<div class="text-xs" style="color: var(--emerald);"><strong>Correct Answer:</strong> ' + correctText + '</div>' +
+              '<div class="text-xs text-muted mt-1">' + r.q.exp + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // =========================================================
+      // 8. TAB 5: GRADED PACKET TRACER CLI SIMULATOR (4 LABS)
+      // =========================================================
+      const PT_LABS = [
+        {
+          id: 'pt1',
+          name: 'Lab 1: VLANs & 802.1Q Trunks',
+          topology: '[SW1] =====(Gi0/1 Trunk, Native VLAN 99)===== [SW2]\n  | (Fa0/1: VLAN 10)                            | (Fa0/1: VLAN 20)\n[PC1]                                         [PC2]',
+          devices: ['SW1', 'SW2'],
+          hint: '! On SW1 & SW2:\nvlan 10\n name SALES\nvlan 20\n name IT\nint Gi0/1\n switchport mode trunk\n switchport trunk native vlan 99\n! On SW1:\nint Fa0/1\n switchport mode access\n switchport access vlan 10\n! On SW2:\nint Fa0/1\n switchport mode access\n switchport access vlan 20',
+          objectives: [
+            { text: 'Create VLAN 10 (name SALES) and VLAN 20 (name IT) on SW1', test: function (d) { return d.SW1.vlans[10] === 'SALES' && d.SW1.vlans[20] === 'IT'; } },
+            { text: 'Create VLAN 10 (name SALES) and VLAN 20 (name IT) on SW2', test: function (d) { return d.SW2.vlans[10] === 'SALES' && d.SW2.vlans[20] === 'IT'; } },
+            { text: 'Set SW1 Fa0/1 to access VLAN 10 and SW2 Fa0/1 to access VLAN 20', test: function (d) { return d.SW1.ifs['Fa0/1'].mode === 'access' && d.SW1.ifs['Fa0/1'].vlan === 10 && d.SW2.ifs['Fa0/1'].mode === 'access' && d.SW2.ifs['Fa0/1'].vlan === 20; } },
+            { text: 'Configure Gi0/1 as an 802.1Q trunk with Native VLAN 99 on both SW1 and SW2', test: function (d) { return d.SW1.ifs['Gi0/1'].mode === 'trunk' && d.SW1.ifs['Gi0/1'].native === 99 && d.SW2.ifs['Gi0/1'].mode === 'trunk' && d.SW2.ifs['Gi0/1'].native === 99; } }
+          ]
+        },
+        {
+          id: 'pt2',
+          name: 'Lab 2: LACP EtherChannel & Rapid PVST+',
+          topology: '[SW1 (Root Bridge)] ===(Po1: Gi0/1-2 LACP Active Trunk)=== [SW2]',
+          devices: ['SW1', 'SW2'],
+          hint: '! On SW1 & SW2:\nspanning-tree mode rapid-pvst\nint range Gi0/1 - 2\n channel-group 1 mode active\nint Po1\n switchport mode trunk\n! On SW1:\nspanning-tree vlan 10 root primary',
+          objectives: [
+            { text: 'Enable Rapid PVST+ (spanning-tree mode rapid-pvst) on SW1 and SW2', test: function (d) { return d.SW1.stpMode === 'rapid-pvst' && d.SW2.stpMode === 'rapid-pvst'; } },
+            { text: 'Set SW1 as primary Root Bridge for VLAN 10 (spanning-tree vlan 10 root primary)', test: function (d) { return d.SW1.rootVlan10 === true; } },
+            { text: 'Bundle Gi0/1 and Gi0/2 into channel-group 1 mode active on SW1 and SW2', test: function (d) { return d.SW1.ifs['Gi0/1'].ch === 1 && d.SW1.ifs['Gi0/2'].ch === 1 && d.SW2.ifs['Gi0/1'].ch === 1 && d.SW2.ifs['Gi0/2'].ch === 1; } },
+            { text: 'Configure Port-channel 1 as trunk mode on SW1 and SW2', test: function (d) { return d.SW1.ifs['Po1'].mode === 'trunk' && d.SW2.ifs['Po1'].mode === 'trunk'; } }
+          ]
+        },
+        {
+          id: 'pt3',
+          name: 'Lab 3: OSPFv2 & Floating Static Route',
+          topology: '[ISP: 198.51.100.1] --- [R1 (RID 1.1.1.1)] ===(10.0.0.0/30 Area 0)=== [R2 (RID 2.2.2.2)]',
+          devices: ['R1', 'R2'],
+          hint: '! On R1:\nrouter ospf 1\n router-id 1.1.1.1\n network 10.0.0.0 0.0.0.3 area 0\nip route 0.0.0.0 0.0.0.0 198.51.100.1 115\n! On R2:\nrouter ospf 1\n router-id 2.2.2.2\n network 10.0.0.0 0.0.0.3 area 0\n passive-interface Gi0/1',
+          objectives: [
+            { text: 'Configure OSPF on R1 with router-id 1.1.1.1 and network 10.0.0.0 0.0.0.3 area 0', test: function (d) { return d.R1.ospf.rid === '1.1.1.1' && d.R1.ospf.hasNet10; } },
+            { text: 'Configure OSPF on R2 with router-id 2.2.2.2 and network 10.0.0.0 0.0.0.3 area 0', test: function (d) { return d.R2.ospf.rid === '2.2.2.2' && d.R2.ospf.hasNet10; } },
+            { text: 'Configure passive-interface Gi0/1 under OSPF on R2', test: function (d) { return d.R2.ospf.passiveGi01 === true; } },
+            { text: 'Add floating static default route on R1 via 198.51.100.1 with AD 115', test: function (d) { return d.R1.floatingStatic === true; } }
+          ]
+        },
+        {
+          id: 'pt4',
+          name: 'Lab 4: PAT Overload & Extended ACL',
+          topology: '[LAN: 10.10.0.0/16] --- (Gi0/0 inside) [R1] (Gi0/1 outside) --- [Internet]',
+          devices: ['R1'],
+          hint: 'int Gi0/0\n ip nat inside\nint Gi0/1\n ip nat outside\naccess-list 1 permit 10.10.0.0 0.0.255.255\nip nat inside source list 1 interface Gi0/1 overload\naccess-list 101 deny tcp any host 10.99.99.50 eq 22\naccess-list 101 permit ip any any',
+          objectives: [
+            { text: 'Configure Gi0/0 as "ip nat inside" and Gi0/1 as "ip nat outside" on R1', test: function (d) { return d.R1.ifs['Gi0/0'].nat === 'inside' && d.R1.ifs['Gi0/1'].nat === 'outside'; } },
+            { text: 'Permit 10.10.0.0 0.0.255.255 in access-list 1', test: function (d) { return d.R1.hasNatAcl === true; } },
+            { text: 'Configure PAT overload: "ip nat inside source list 1 interface Gi0/1 overload"', test: function (d) { return d.R1.natOverload === true; } },
+            { text: 'Create Extended ACL 101 denying TCP port 22 and permitting IP any any', test: function (d) { return d.R1.hasExtDeny22 && d.R1.hasExtPermitAny; } }
+          ]
+        }
+      ];
+
+      let activePtIndex = 0;
+      let activePtDevName = 'SW1';
+      let ptLabRuntimes = {};
+
+      function makeDevice(name) {
+        return {
+          name: name,
+          mode: 'user', // user | priv | config | config-if | config-vlan | config-router
+          activeIfs: [],
+          activeVlan: null,
+          vlans: { 1: 'default' },
+          stpMode: 'pvst',
+          rootVlan10: false,
+          natOverload: false,
+          hasNatAcl: false,
+          hasExtDeny22: false,
+          hasExtPermitAny: false,
+          floatingStatic: false,
+          ospf: { rid: '', hasNet10: false, passiveGi01: false },
+          ifs: {
+            'Fa0/1': { mode: 'dynamic', vlan: 1, native: 1, ch: null, nat: '', ip: '', up: true },
+            'Gi0/0': { mode: 'routed', vlan: 1, native: 1, ch: null, nat: '', ip: '', up: false },
+            'Gi0/1': { mode: 'dynamic', vlan: 1, native: 1, ch: null, nat: '', ip: '', up: true },
+            'Gi0/2': { mode: 'dynamic', vlan: 1, native: 1, ch: null, nat: '', ip: '', up: true },
+            'Po1': { mode: 'dynamic', vlan: 1, native: 1, ch: null, nat: '', ip: '', up: true }
+          },
+          log: [
+            'Cisco IOS Virtual Console (' + name + ')',
+            'Type "enable" then "configure terminal" to begin.'
+          ]
+        };
+      }
+
+      function ensurePtRuntime(idx) {
+        if (!ptLabRuntimes[idx]) {
+          const devs = {};
+          PT_LABS[idx].devices.forEach(function (n) { devs[n] = makeDevice(n); });
+          ptLabRuntimes[idx] = devs;
+        }
+      }
+
+      function normalizeIf(raw) {
+        const s = raw.toLowerCase().replace(/\s+/g, '');
+        if (s.indexOf('fa0/1') === 0 || s.indexOf('fastethernet0/1') === 0) return 'Fa0/1';
+        if (s.indexOf('gi0/0') === 0 || s.indexOf('gigabitethernet0/0') === 0) return 'Gi0/0';
+        if (s.indexOf('gi0/1') === 0 || s.indexOf('gigabitethernet0/1') === 0) return 'Gi0/1';
+        if (s.indexOf('gi0/2') === 0 || s.indexOf('gigabitethernet0/2') === 0) return 'Gi0/2';
+        if (s.indexOf('po1') === 0 || s.indexOf('port-channel1') === 0) return 'Po1';
+        return null;
+      }
+
+      function getIosPrompt(dev) {
+        if (dev.mode === 'user') return dev.name + '>';
+        if (dev.mode === 'priv') return dev.name + '#';
+        if (dev.mode === 'config') return dev.name + '(config)#';
+        if (dev.mode === 'config-if') return dev.name + '(config-if)#';
+        if (dev.mode === 'config-vlan') return dev.name + '(config-vlan)#';
+        if (dev.mode === 'config-router') return dev.name + '(config-router)#';
+        return dev.name + '>';
+      }
+
+      function runIosLine(dev, rawLine) {
+        const line = rawLine.trim();
+        const low = line.toLowerCase();
+        dev.log.push(getIosPrompt(dev) + ' ' + line);
+        if (!line) return;
+
+        if (low.indexOf('do ') === 0 && dev.mode.indexOf('config') === 0) {
+          runShowOrPing(dev, line.slice(3).trim());
+          return;
+        }
+
+        if (low === 'end') {
+          if (dev.mode !== 'user') dev.mode = 'priv';
+          return;
+        }
+
+        if (low === 'exit') {
+          if (['config-if', 'config-vlan', 'config-router'].indexOf(dev.mode) !== -1) dev.mode = 'config';
+          else if (dev.mode === 'config') dev.mode = 'priv';
+          else if (dev.mode === 'priv') dev.mode = 'user';
+          return;
+        }
+
+        if (dev.mode === 'user') {
+          if (low === 'en' || low === 'enable') dev.mode = 'priv';
+          else runShowOrPing(dev, line);
+          return;
+        }
+
+        if (dev.mode === 'priv') {
+          if (low.indexOf('conf') === 0) {
+            dev.mode = 'config';
+            dev.log.push('Enter configuration commands, one per line. End with CNTL/Z.');
+          } else {
+            runShowOrPing(dev, line);
+          }
+          return;
+        }
+
+        // Config modes
+        if (low.indexOf('int ') === 0 || low.indexOf('interface ') === 0) {
+          const rest = line.replace(/^(int|interface)\s+/i, '').trim();
+          if (rest.toLowerCase().indexOf('range') === 0) {
+            dev.activeIfs = ['Gi0/1', 'Gi0/2'];
+            dev.mode = 'config-if';
+          } else {
+            const norm = normalizeIf(rest);
+            if (norm) {
+              dev.activeIfs = [norm];
+              dev.mode = 'config-if';
+            } else {
+              dev.log.push('% Invalid interface');
+            }
+          }
+          return;
+        }
+
+        if (low.indexOf('vlan ') === 0) {
+          const vid = parseInt(low.split(/\s+/)[1], 10);
+          if (!isNaN(vid)) {
+            if (!dev.vlans[vid]) dev.vlans[vid] = 'VLAN00' + vid;
+            dev.activeVlan = vid;
+            dev.mode = 'config-vlan';
+          }
+          return;
+        }
+
+        if (dev.mode === 'config-vlan' && low.indexOf('name ') === 0) {
+          const nm = line.split(/\s+/)[1];
+          if (dev.activeVlan && nm) dev.vlans[dev.activeVlan] = nm;
+          return;
+        }
+
+        if (low.indexOf('router ospf') === 0) {
+          dev.mode = 'config-router';
+          return;
+        }
+
+        if (dev.mode === 'config-router') {
+          if (low.indexOf('router-id ') === 0) {
+            dev.ospf.rid = line.split(/\s+/)[1];
+          } else if (low.indexOf('network ') === 0 && low.indexOf('10.0.0.0') !== -1) {
+            dev.ospf.hasNet10 = true;
+          } else if (low.indexOf('passive-interface') === 0 && low.indexOf('gi0/1') !== -1) {
+            dev.ospf.passiveGi01 = true;
+          }
+          return;
+        }
+
+        if (dev.mode === 'config-if') {
+          dev.activeIfs.forEach(function (ifName) {
+            const inf = dev.ifs[ifName];
+            if (!inf) return;
+            if (low === 'no sh' || low === 'no shutdown') inf.up = true;
+            if (low.indexOf('sw m a') === 0 || low.indexOf('switchport mode access') !== -1) inf.mode = 'access';
+            if (low.indexOf('sw m t') === 0 || low.indexOf('switchport mode trunk') !== -1) inf.mode = 'trunk';
+            if (low.indexOf('sw a v') === 0 || low.indexOf('switchport access vlan') !== -1) {
+              inf.vlan = parseInt(low.split(/\s+/).pop(), 10);
+            }
+            if (low.indexOf('native vlan') !== -1) {
+              inf.native = parseInt(low.split(/\s+/).pop(), 10);
+            }
+            if (low.indexOf('channel-group') === 0) {
+              inf.ch = parseInt(low.split(/\s+/)[1], 10);
+            }
+            if (low === 'ip nat inside') inf.nat = 'inside';
+            if (low === 'ip nat outside') inf.nat = 'outside';
+            if (low.indexOf('ip add') === 0) {
+              inf.ip = line.split(/\s+/)[2] || '';
+            }
+          });
+          return;
+        }
+
+        // Global config commands
+        if (low === 'spanning-tree mode rapid-pvst') {
+          dev.stpMode = 'rapid-pvst';
+        } else if (low.indexOf('spanning-tree vlan 10 root primary') !== -1) {
+          dev.rootVlan10 = true;
+        } else if (low.indexOf('ip route 0.0.0.0 0.0.0.0 198.51.100.1 115') !== -1) {
+          dev.floatingStatic = true;
+        } else if (low.indexOf('access-list 1 permit 10.10.0.0') !== -1) {
+          dev.hasNatAcl = true;
+        } else if (low.indexOf('ip nat inside source list 1 interface') !== -1 && low.indexOf('overload') !== -1) {
+          dev.natOverload = true;
+        } else if (low.indexOf('access-list 101 deny tcp') !== -1 && low.indexOf('22') !== -1) {
+          dev.hasExtDeny22 = true;
+        } else if (low.indexOf('access-list 101 permit ip any any') !== -1) {
+          dev.hasExtPermitAny = true;
+        }
+      }
+
+      function runShowOrPing(dev, cmd) {
+        const low = cmd.toLowerCase();
+        if (low.indexOf('sh vlan') === 0 || low.indexOf('show vlan') === 0) {
+          dev.log.push('VLAN  Name             Status');
+          Object.keys(dev.vlans).forEach(function (vid) {
+            dev.log.push(vid.padEnd(6) + dev.vlans[vid].padEnd(17) + 'active');
+          });
+        } else if (low.indexOf('sh run') === 0 || low.indexOf('show run') === 0) {
+          dev.log.push('hostname ' + dev.name);
+          if (dev.stpMode === 'rapid-pvst') dev.log.push('spanning-tree mode rapid-pvst');
+          if (dev.natOverload) dev.log.push('ip nat inside source list 1 interface Gi0/1 overload');
+          Object.keys(dev.ifs).forEach(function (k) {
+            const inf = dev.ifs[k];
+            dev.log.push('interface ' + k + ' (mode=' + inf.mode + ', vlan=' + inf.vlan + ', native=' + inf.native + ', nat=' + (inf.nat || 'none') + ')');
+          });
+        } else if (low.indexOf('sh ip route') === 0 || low.indexOf('show ip route') === 0) {
+          dev.log.push('Codes: C - connected, S - static, O - OSPF');
+          if (dev.ospf.hasNet10) dev.log.push('O    10.0.0.0/30 [110/2] via OSPF Area 0');
+          if (dev.floatingStatic) dev.log.push('S*   0.0.0.0/0 [115/0] via 198.51.100.1');
+        } else if (low.indexOf('ping') === 0) {
+          dev.log.push('Sending 5, 100-byte ICMP Echos: !!!!! Success rate is 100 percent (5/5)');
+        } else {
+          dev.log.push('% Unrecognized command. Try: enable, conf t, show run, show vlan brief, ping');
+        }
+      }
+
+      function renderPacketTracer() {
+        ensurePtRuntime(activePtIndex);
+        const lab = PT_LABS[activePtIndex];
+        const devs = ptLabRuntimes[activePtIndex];
+        if (!devs[activePtDevName]) activePtDevName = lab.devices[0];
+        const dev = devs[activePtDevName];
+
+        // Lab Tabs
+        const labTabs = document.getElementById('pt-lab-tabs');
+        labTabs.innerHTML = PT_LABS.map(function (l, idx) {
+          const done = !!(state.completedLabs && state.completedLabs[l.id]);
+          return (
+            '<button class="btn ' + (idx === activePtIndex ? 'btn-primary' : 'btn-secondary') + ' pt-lab-btn" data-idx="' + idx + '">' +
+              l.name + (done ? ' ✓' : '') +
+            '</button>'
+          );
+        }).join('');
+
+        labTabs.querySelectorAll('.pt-lab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activePtIndex = Number(btn.getAttribute('data-idx'));
+            ensurePtRuntime(activePtIndex);
+            activePtDevName = PT_LABS[activePtIndex].devices[0];
+            document.getElementById('pt-hint-box').classList.add('hidden');
+            renderPacketTracer();
+          });
+        });
+
+        // Grade Objectives
+        let passed = 0;
+        const objHtml = lab.objectives.map(function (o) {
+          const ok = !!o.test(devs);
+          if (ok) passed++;
+          return (
+            '<div class="feedback-box ' + (ok ? 'ok' : '') + '" style="margin-top:0; margin-bottom:0.5rem;">' +
+              '<strong>' + (ok ? '✓ ' : '○ ') + '</strong>' + o.text +
+            '</div>'
+          );
+        }).join('');
+
+        const pct = Math.round((passed / lab.objectives.length) * 100);
+        document.getElementById('pt-lab-title').textContent = lab.name;
+        document.getElementById('pt-pct-text').textContent = 'Completion: ' + pct + '%';
+        document.getElementById('pt-pct-bar').style.width = pct + '%';
+        document.getElementById('pt-objectives-box').innerHTML = objHtml;
+        document.getElementById('pt-hint-pre').textContent = lab.hint;
+
+        if (pct === 100 && !(state.completedLabs && state.completedLabs[lab.id])) {
+          if (!state.completedLabs) state.completedLabs = {};
+          state.completedLabs[lab.id] = true;
+          saveAppState();
+          showToast('100% Lab Complete! ' + lab.name + ' mastered!');
+        }
+
+        // Topology & Device Buttons
+        document.getElementById('pt-topology-ascii').textContent = lab.topology;
+        const devBtns = document.getElementById('pt-device-buttons');
+        devBtns.innerHTML = lab.devices.map(function (dName) {
+          return (
+            '<button class="btn ' + (dName === activePtDevName ? 'btn-emerald' : 'btn-secondary') + ' pt-dev-btn" data-dev="' + dName + '">' +
+              'Console: ' + dName +
+            '</button>'
+          );
+        }).join('');
+
+        devBtns.querySelectorAll('.pt-dev-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activePtDevName = btn.getAttribute('data-dev');
+            renderPacketTracer();
+            document.getElementById('pt-cli-input').focus();
+          });
+        });
+
+        // Terminal Output
+        document.getElementById('pt-term-title').textContent = 'Console: ' + dev.name;
+        document.getElementById('pt-prompt').textContent = getIosPrompt(dev);
+        const screen = document.getElementById('pt-term-screen');
+        screen.textContent = dev.log.join('\n');
+        screen.scrollTop = screen.scrollHeight;
+      }
+
+      // =========================================================
+      // 9. ATTACH ALL EVENT LISTENERS ON DOMContentLoaded
+      // =========================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        updateCutoffCountdown();
+
+        // Top Navigation Tabs
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchTab(btn.getAttribute('data-tab'));
+          });
+        });
+
+        // Radar Quick Actions & Reset Modal
+        document.getElementById('btn-quick-diag').addEventListener('click', function () {
+          switchTab('quiz');
+          startDiagnosticQuiz();
+        });
+        document.getElementById('btn-quick-weak').addEventListener('click', function () {
+          switchTab('quiz');
+          startWeakAreaDrill();
+        });
+        document.getElementById('btn-open-reset').addEventListener('click', function () {
+          document.getElementById('reset-modal').classList.add('open');
+        });
+        document.getElementById('btn-cancel-reset').addEventListener('click', function () {
+          document.getElementById('reset-modal').classList.remove('open');
+        });
+        document.getElementById('btn-confirm-reset').addEventListener('click', function () {
+          state = createDefaultState();
+          ptLabRuntimes = {};
+          saveAppState();
+          document.getElementById('reset-modal').classList.remove('open');
+          renderRadar();
+          renderCourse();
+          renderExSimMenu();
+          renderPacketTracer();
+          showToast('All study progress reset.');
+        });
+
+        // Quiz Mode Controls
+        document.getElementById('btn-mode-diag').addEventListener('click', startDiagnosticQuiz);
+        document.getElementById('btn-mode-weak').addEventListener('click', startWeakAreaDrill);
+        document.getElementById('btn-mode-sub').addEventListener('click', openSubnettingLab);
+
+        document.getElementById('quiz-domain-filter').addEventListener('change', function (e) {
+          const val = e.target.value;
+          if (val === 'all') startDiagnosticQuiz();
+          else startDomainDrill(Number(val));
+        });
+
+        document.getElementById('btn-quiz-next').addEventListener('click', function () {
+          if (quizSession.index < quizSession.questions.length - 1) {
+            quizSession.index++;
+            renderQuizQuestion();
+          } else {
+            const pct = Math.round((quizSession.correct / quizSession.answered) * 100);
+            document.getElementById('quiz-complete-banner').textContent =
+              'Session Complete! Score: ' + quizSession.correct + '/' + quizSession.answered + ' (' + pct + '%) — Readiness Radar Updated.';
+            document.getElementById('btn-quiz-next').disabled = true;
+          }
+        });
+
+        // Infinite Subnetting Controls
+        document.getElementById('btn-sub-check').addEventListener('click', checkSubnetAnswer);
+        document.getElementById('btn-sub-new').addEventListener('click', generateNewSubnetProblem);
+        document.getElementById('sub-user-input').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') checkSubnetAnswer();
+        });
+
+        // Course Module Complete Toggle
+        document.getElementById('btn-toggle-mod-complete').addEventListener('click', function () {
+          if (!state.completedModules) state.completedModules = {};
+          state.completedModules[activeCourseModId] = !state.completedModules[activeCourseModId];
+          saveAppState();
+          renderCourse();
+          showToast(state.completedModules[activeCourseModId] ? 'Module marked complete!' : 'Module marked incomplete.');
+        });
+
+        // ExSim Controls
+        document.getElementById('btn-exsim-mode-sim').addEventListener('click', function () {
+          exsimMode = 'simulation';
+          document.getElementById('btn-exsim-mode-sim').className = 'btn btn-danger';
+          document.getElementById('btn-exsim-mode-study').className = 'btn btn-secondary';
+        });
+        document.getElementById('btn-exsim-mode-study').addEventListener('click', function () {
+          exsimMode = 'study';
+          document.getElementById('btn-exsim-mode-study').className = 'btn btn-amber';
+          document.getElementById('btn-exsim-mode-sim').className = 'btn btn-secondary';
+        });
+        document.getElementById('btn-start-exam-a').addEventListener('click', function () { startExSim('examA'); });
+        document.getElementById('btn-start-exam-b').addEventListener('click', function () { startExSim('examB'); });
+
+        document.getElementById('btn-exsim-reveal').addEventListener('click', function () {
+          const q = activeExSim.questions[activeExSim.index];
+          const chosen = (activeExSim.answers[activeExSim.index] || []).slice().sort();
+          const target = q.answer.slice().sort();
+          const ok = chosen.length === target.length && chosen.every(function (v, i) { return v === target[i]; });
+          activeExSim.revealed = true;
+
+          document.querySelectorAll('#exsim-options .option-btn').forEach(function (btn) {
+            const idx = Number(btn.getAttribute('data-idx'));
+            if (target.indexOf(idx) !== -1) btn.classList.add('correct');
+            else if (chosen.indexOf(idx) !== -1) btn.classList.add('wrong');
+          });
+
+          const expBox = document.getElementById('exsim-study-exp');
+          expBox.classList.remove('hidden', 'ok', 'bad');
+          expBox.classList.add(ok ? 'ok' : 'bad');
+          expBox.innerHTML = '<strong>' + (ok ? '✓ Correct: ' : '✗ Incorrect: ') + '</strong>' + q.exp;
+        });
+
+        document.getElementById('btn-exsim-next').addEventListener('click', function () {
+          const chosen = activeExSim.answers[activeExSim.index] || [];
+          if (chosen.length === 0) {
+            showToast('Please select an answer before advancing.');
+            return;
+          }
+          if (activeExSim.index < activeExSim.questions.length - 1) {
+            activeExSim.index++;
+            renderExSimItem();
+          } else {
+            gradeExSimExam();
+          }
+        });
+
+        document.getElementById('btn-exsim-end-early').addEventListener('click', gradeExSimExam);
+        document.getElementById('btn-exsim-back-menu').addEventListener('click', function () {
+          document.getElementById('exsim-report').classList.add('hidden');
+          document.getElementById('exsim-launcher').classList.remove('hidden');
+          renderExSimMenu();
+        });
+
+        // Packet Tracer Controls
+        document.getElementById('btn-pt-hint').addEventListener('click', function () {
+          document.getElementById('pt-hint-box').classList.toggle('hidden');
+        });
+        document.getElementById('btn-pt-reset').addEventListener('click', function () {
+          delete ptLabRuntimes[activePtIndex];
+          renderPacketTracer();
+          showToast('Lab reset to clean startup state.');
+        });
+        document.getElementById('pt-cli-input').addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter') return;
+          const inp = document.getElementById('pt-cli-input');
+          const cmd = inp.value;
+          inp.value = '';
+          ensurePtRuntime(activePtIndex);
+          const dev = ptLabRuntimes[activePtIndex][activePtDevName];
+          runIosLine(dev, cmd);
+          renderPacketTracer();
+        });
+
+        // Initial Renders
+        renderRadar();
+        startDiagnosticQuiz();
+        renderCourse();
+        renderExSimMenu();
+        renderPacketTracer();
+      });
+    })();
+  </script>
+</body>
+</html>
